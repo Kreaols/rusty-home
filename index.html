@@ -11,38 +11,6 @@
     --font-song: "SimSun","宋体","Songti SC","STSong","Noto Serif SC",serif;
     --font-ui: "Tahoma","Verdana","Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif;
     --font-mono: "Courier New","Lucida Console","Consolas",monospace;
-    --bg:#070a20; --glow1:rgba(46,32,120,.8); --glow2:rgba(8,80,112,.55); --glow3:rgba(72,22,96,.55);
-    --star:#dfe9ff; --star-dim:#8fa6ff;
-    --panel:#0c1236; --panel-hi:#131c54; --panel-lo:#070c26;
-    --ink:#e9ebff; --ink-soft:#c6cbf0; --dim:#8a93cc;
-    --line:#3a47b0; --line-soft:#253078;
-    --cyan:#74f1ff; --pink:#ff8fd8; --yellow:#ffe66d; --violet:#b8a1ff; --green:#8dffb0;
-    --bar1:#0d2a96; --bar2:#2f6dff; --bar-ink:#f2f7ff;
-    --shadow:rgba(1,3,14,.85);
-    --field-bg:#070d2c; --field-ink:#e9ebff;
-    --btn-bg:#202a6e; --btn-hi:#c9d2ff; --btn-lo:#0a0f30; --btn-ink:#f2f4ff;
-    --vig:rgba(1,2,10,.55); --scan:.5;
-    --logo-a:#ffffff; --logo-b:#c8f4ff; --logo-c:#7af3ff; --logo-d:#bca6ff; --logo-e:#ffa3e4;
-    --logo-glow:rgba(111,240,255,.45); --logo-shadow:rgba(255,143,216,.9);
-    --hover:rgba(116,241,255,.10);
-  }
-  body[data-theme="terminal"]{
-    --bg:#030a04; --glow1:rgba(12,64,28,.7); --glow2:rgba(40,60,6,.45); --glow3:rgba(4,40,20,.5);
-    --star:#b8ffc8; --star-dim:#4f9f66;
-    --panel:#06130a; --panel-hi:#0b2112; --panel-lo:#020803;
-    --ink:#c9ffd4; --ink-soft:#9be0aa; --dim:#57956a;
-    --line:#2a8b4a; --line-soft:#16512b;
-    --cyan:#53ffc0; --pink:#d3ff5c; --yellow:#ffd76a; --violet:#9dff9a; --green:#7dff9b;
-    --bar1:#0c4a22; --bar2:#1e9e4e; --bar-ink:#f0fff4;
-    --shadow:rgba(0,0,0,.9);
-    --field-bg:#030d06; --field-ink:#c9ffd4;
-    --btn-bg:#0f2f19; --btn-hi:#b9ffcd; --btn-lo:#031007; --btn-ink:#d8ffe2;
-    --vig:rgba(0,4,1,.6); --scan:.65;
-    --logo-a:#f2fff4; --logo-b:#b9ffcd; --logo-c:#59ffb4; --logo-d:#d8ff6e; --logo-e:#ffd76a;
-    --logo-glow:rgba(80,255,170,.4); --logo-shadow:rgba(30,160,80,.85);
-    --hover:rgba(125,255,155,.08);
-  }
-  body[data-theme="y2k"]{
     --bg:#f4ecff; --glow1:rgba(255,170,230,.55); --glow2:rgba(160,200,255,.5); --glow3:rgba(255,240,180,.5);
     --star:#ffffff; --star-dim:#ffffff;
     --panel:#fffaff; --panel-hi:#f1e9ff; --panel-lo:#e3d8f5;
@@ -57,22 +25,6 @@
     --logo-a:#3a2a7a; --logo-b:#5f4bd8; --logo-c:#1d93b4; --logo-d:#8b4ad6; --logo-e:#d83fa3;
     --logo-glow:rgba(110,180,255,.35); --logo-shadow:rgba(224,85,174,.42);
     --hover:rgba(90,69,207,.08);
-  }
-  body[data-theme="paper"]{
-    --bg:#ece2cc; --glow1:rgba(255,244,214,.8); --glow2:rgba(196,176,134,.35); --glow3:rgba(220,198,160,.5);
-    --star:#8f7c58; --star-dim:#b3a17b;
-    --panel:#f8f1e1; --panel-hi:#efe5cf; --panel-lo:#dccdae;
-    --ink:#2e281c; --ink-soft:#4d4330; --dim:#7c6f57;
-    --line:#a08a63; --line-soft:#cbb996;
-    --cyan:#1f6f78; --pink:#a63c5e; --yellow:#8a5a12; --violet:#5c4a80; --green:#376b3a;
-    --bar1:#3d4a36; --bar2:#6e7d52; --bar-ink:#f6f0e2;
-    --shadow:rgba(70,56,32,.32);
-    --field-bg:#fffaf0; --field-ink:#2e281c;
-    --btn-bg:#e8dcc3; --btn-hi:#fffaf0; --btn-lo:#9c8a6a; --btn-ink:#2e281c;
-    --vig:rgba(60,40,10,.18); --scan:.18;
-    --logo-a:#2f2617; --logo-b:#5d4424; --logo-c:#8b5a26; --logo-d:#7c6642; --logo-e:#a83e58;
-    --logo-glow:rgba(160,110,60,.25); --logo-shadow:rgba(120,80,40,.4);
-    --hover:rgba(120,90,50,.1);
   }
 
   /* ============ 基础 ============ */
@@ -117,8 +69,7 @@
     background:repeating-linear-gradient(180deg, rgba(255,255,255,.09) 0 1px, rgba(0,0,0,.16) 1px 3px);
     mix-blend-mode:overlay;
   }
-  body[data-theme="y2k"]::before,
-  body[data-theme="y2k"]::after{display:none}
+  body::before,body::after{display:none}
 
   /* ============ 顶部跑马灯 ============ */
   .ticker{
@@ -178,20 +129,7 @@
   }
   .tagline{margin:14px 0 16px;font-size:15.5px;line-height:1.8;color:var(--ink-soft);letter-spacing:.6px}
 
-  .themes{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:0 0 16px}
-  .themes-label{font-family:var(--font-ui);font-size:11px;color:var(--dim);letter-spacing:1px;margin-right:2px}
-  .theme-btn{
-    display:inline-flex;align-items:center;gap:5px;padding:3px 8px;
-    border:1px solid var(--line-soft);background:transparent;color:var(--dim);
-    font-family:var(--font-ui);font-size:11px;cursor:pointer;letter-spacing:.5px;
-  }
-  .theme-btn:hover{color:var(--ink);border-color:var(--line)}
-  .theme-btn.on{color:var(--ink);border-color:var(--cyan);background:var(--hover);box-shadow:inset 0 0 0 1px var(--cyan)}
-  .sw{width:9px;height:9px;display:inline-block;border:1px solid rgba(128,128,128,.5)}
-  .sw-midnight{background:linear-gradient(135deg,#0d2a96,#74f1ff 55%,#ff8fd8)}
-  .sw-terminal{background:linear-gradient(135deg,#031006,#53ffc0 60%,#ffd76a)}
-  .sw-y2k{background:linear-gradient(135deg,#ffd6f2,#f4ecff 45%,#7b6cf0)}
-  .sw-paper{background:linear-gradient(135deg,#d8c7a4,#f4ecd9 50%,#8a6a3c)}
+  .theme-fixed{font-family:var(--font-mono),"Microsoft YaHei",monospace;font-size:11px;color:var(--dim);margin:0 0 16px;letter-spacing:.5px}
 
   .badges{display:flex;flex-wrap:wrap;gap:6px}
   .b88{
@@ -341,6 +279,26 @@
   .pxbtn:hover{filter:brightness(1.12)}
   .pxbtn:active{border-color:var(--btn-lo) var(--btn-hi) var(--btn-hi) var(--btn-lo);transform:translate(1px,1px)}
 
+
+  /* ============ 实时同步与分页 ============ */
+  .viewbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:-8px 0 16px;padding:6px 8px;background:var(--panel-hi);border:2px solid var(--line-soft);font-family:var(--font-ui);font-size:11.5px}
+  .viewtabs{display:flex;gap:6px}
+  .vbtn{padding:3px 10px;border:2px solid;border-color:var(--btn-hi) var(--btn-lo) var(--btn-lo) var(--btn-hi);background:var(--btn-bg);color:var(--btn-ink);cursor:pointer;font-size:11.5px}
+  .vbtn.on{background:linear-gradient(90deg,var(--bar1),var(--bar2));color:var(--bar-ink);border-color:var(--bar-ink);font-weight:700}
+  .syncbox{display:flex;align-items:center;gap:8px;color:var(--dim);font-family:var(--font-mono),"Microsoft YaHei",monospace;font-size:10.5px}
+  .syncdot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 5px var(--green);margin-right:4px}
+  .syncbtn{padding:2px 8px;font-size:11px}
+  .syncbtn[disabled]{opacity:.6;cursor:wait}
+  .post-shot{display:block;margin:14px 0 6px;border:2px solid var(--line);background:#fff;padding:3px;box-shadow:3px 3px 0 var(--shadow);text-decoration:none}
+  .post-shot img{display:block;width:100%;height:auto;max-height:340px;object-fit:cover;object-position:top center;background:#fff}
+  .post-shot:hover{border-color:var(--pink)}
+  .shot-cap{margin:6px 2px 4px;font-family:var(--font-mono),"Microsoft YaHei",monospace;font-size:10.5px;color:var(--dim);letter-spacing:.3px}
+  .src-link{margin-left:auto;font-family:var(--font-mono),"Microsoft YaHei",monospace;font-size:10.5px;color:var(--dim);text-decoration:none;border-bottom:1px dotted var(--line)}
+  .src-link:hover{color:var(--cyan);border-bottom-style:solid}
+  .more-wrap{text-align:center;margin:2px 0 24px}
+  .empty-box{padding:24px 16px;text-align:center;color:var(--dim);font-family:var(--font-song);font-size:14px}
+  .surf .st{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
   .links{list-style:none;margin:0 0 10px;padding:0}
   .links li{border-bottom:1px dotted var(--line-soft)}
   .links li:last-child{border-bottom:none}
@@ -443,7 +401,6 @@
   @media (max-width:560px){
     .task-tab{max-width:130px;padding:0 8px}
     .task-tab.opt{display:none}
-    .themes-label{display:none}
   }
   @media (prefers-reduced-motion: reduce){
     *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
@@ -451,7 +408,7 @@
   }
 </style>
 </head>
-<body data-theme="midnight">
+<body data-theme="y2k">
 <div class="starfield" aria-hidden="true"></div>
 
 <div class="ticker" aria-hidden="true">
@@ -459,7 +416,7 @@
     <span>
       <span class="hot">★</span> 欢迎光临 Rusty 的网上小窝 <span class="hot">★</span>
       本站建立于 2026 年冬天 <span class="pink">✦</span>
-      日志不按期更新，通常是在凌晨两点 <span class="pink">✦</span>
+      QQ 空间里的新说说会自动同步到这里 <span class="pink">✦</span>
       建议 800×600 分辨率、16 位色观看，当然用别的也行 <span class="hot">★</span>
       留言本在右下角，路过的都算朋友 <span class="hot">★</span>
       不接广告，不卖东西，没有弹窗 <span class="pink">✦</span>
@@ -467,7 +424,7 @@
     <span>
       <span class="hot">★</span> 欢迎光临 Rusty 的网上小窝 <span class="hot">★</span>
       本站建立于 2026 年冬天 <span class="pink">✦</span>
-      日志不按期更新，通常是在凌晨两点 <span class="pink">✦</span>
+      QQ 空间里的新说说会自动同步到这里 <span class="pink">✦</span>
       建议 800×600 分辨率、16 位色观看，当然用别的也行 <span class="hot">★</span>
       留言本在右下角，路过的都算朋友 <span class="hot">★</span>
       不接广告，不卖东西，没有弹窗 <span class="pink">✦</span>
@@ -489,13 +446,7 @@
           <h1><span class="logo-en">Rusty</span><span class="logo-cn">的网上小窝</span></h1>
           <p class="tagline">晚上不睡的人，可以进来看一会儿。</p>
 
-          <div class="themes" role="group" aria-label="换个底色">
-            <span class="themes-label">换个底色</span>
-            <button type="button" class="theme-btn" data-theme="midnight"><i class="sw sw-midnight"></i>午夜</button>
-            <button type="button" class="theme-btn" data-theme="terminal"><i class="sw sw-terminal"></i>终端</button>
-            <button type="button" class="theme-btn" data-theme="y2k"><i class="sw sw-y2k"></i>银粉</button>
-            <button type="button" class="theme-btn" data-theme="paper"><i class="sw sw-paper"></i>旧纸</button>
-          </div>
+          <p class="theme-fixed">✦ 银粉千禧 · 固定底色 ｜ 我的 QQ 空间说说会自动搬到下面</p>
 
           <div class="badges">
             <button type="button" class="b88 b-est">BEST VIEWED<br>800×600 · 16BIT</button>
@@ -568,16 +519,29 @@
       <div class="filterbar" role="tablist" aria-label="按分类筛选日志">
         <span class="flabel">分类</span>
         <button type="button" class="fbtn on" data-filter="全部" role="tab" aria-selected="true">全部</button>
-        <button type="button" class="fbtn" data-filter="深夜" role="tab" aria-selected="false">深夜</button>
-        <button type="button" class="fbtn" data-filter="冲浪" role="tab" aria-selected="false">冲浪</button>
-        <button type="button" class="fbtn" data-filter="亚文化" role="tab" aria-selected="false">亚文化</button>
         <button type="button" class="fbtn" data-filter="AI" role="tab" aria-selected="false">AI</button>
-        <button type="button" class="fbtn" data-filter="碎碎念" role="tab" aria-selected="false">碎碎念</button>
-        <button type="button" class="fbtn" data-filter="网络考古" role="tab" aria-selected="false">网络考古</button>
-        <span class="fcount" id="postCount">8 篇日志</span>
+        <button type="button" class="fbtn" data-filter="社会" role="tab" aria-selected="false">社会</button>
+        <button type="button" class="fbtn" data-filter="亚文化" role="tab" aria-selected="false">亚文化</button>
+        <button type="button" class="fbtn" data-filter="深夜" role="tab" aria-selected="false">深夜</button>
+        <button type="button" class="fbtn" data-filter="生活" role="tab" aria-selected="false">生活</button>
+        <span class="fcount" id="postCount">加载中…</span>
       </div>
 
-      <div id="posts">
+      <div class="viewbar">
+        <div class="viewtabs" role="tablist" aria-label="内容来源">
+          <button type="button" class="vbtn on" data-mode="live" role="tab" aria-selected="true">📡 空间说说</button>
+          <button type="button" class="vbtn" data-mode="classic" role="tab" aria-selected="false">📝 手写长文</button>
+        </div>
+        <div class="syncbox"><span id="syncInfo">正在同步…</span><button type="button" class="pxbtn syncbtn" id="btnSync">↻ 刷新</button></div>
+      </div>
+
+      <div id="liveWrap">
+        <div id="posts"></div>
+        <div class="more-wrap" id="moreWrap" hidden><button type="button" class="pxbtn" id="moreBtn">再翻一页 ▼</button></div>
+      </div>
+
+      <div id="classicWrap" hidden>
+      <div id="classicPosts">
         <article class="win post" data-tags="深夜 冲浪">
           <div class="win-bar">
             <span class="win-title">▤ 2026-12-23_0214.log</span>
@@ -696,6 +660,7 @@
           </div>
         </article>
       </div>
+      </div>
     </section>
 
     <!-- ---------- 边栏 ---------- -->
@@ -746,7 +711,7 @@
       <section class="win" aria-label="冲浪足迹">
         <div class="win-bar rev"><span class="win-title">۞ 冲浪足迹.txt</span><span class="win-dots" aria-hidden="true">— ▢ ✕</span></div>
         <div class="side-body">
-          <ul class="surf">
+          <ul class="surf" id="surfList">
             <li><span class="sd">12.22</span><span class="st">一个 2001 年的个人主页</span><span class="ss">翻完了</span></li>
             <li><span class="sd">12.21</span><span class="st">写老街区的长文，配旧照片</span><span class="ss">看完了</span></li>
             <li><span class="sd">12.20</span><span class="st">1999 年亚文化杂志扫描件</span><span class="ss">图很多</span></li>
@@ -805,7 +770,7 @@
     <div class="win">
       <div class="win-bar"><span class="win-title">▣ EOF · 到底了</span><span class="win-dots" aria-hidden="true">— ▢ ✕</span></div>
       <div class="foot-body">
-        <p>© 2026 Rusty 的网上小窝 · 用记事本手写 HTML · 最后更新 2026.12.23 02:14</p>
+        <p id="footUpdate">© 2026 Rusty 的网上小窝 · 最后更新同步中…</p>
         <p class="dim">没有广告，不卖东西，不接推广。你路过就行。</p>
         <div class="foot-badges">
           <button type="button" class="b88 b-noframes">NO FRAMES<br>JUST TEXT</button>
@@ -823,7 +788,7 @@
   <div class="tsep" aria-hidden="true"></div>
   <button type="button" class="task-tab is-on" id="tabHome">▣ Rusty 的小窝</button>
   <button type="button" class="task-tab opt" id="tabRadio">♪ 98.7 深夜电台</button>
-  <div class="tray"><span id="trayTheme" title="当前底色">🌙</span><span id="trayClock">18:47</span></div>
+  <div class="tray"><span id="trayTheme" title="银粉千禧">🌸</span><span id="trayClock">18:47</span></div>
 </div>
 
 <div class="startmenu" id="startMenu" role="menu" hidden>
@@ -831,7 +796,6 @@
   <ul>
     <li><button type="button" data-act="posts">▤ 看日志</button></li>
     <li><button type="button" data-act="guestbook">✎ 写留言</button></li>
-    <li><button type="button" data-act="theme">◐ 换个底色</button></li>
     <li><button type="button" data-act="top">↑ 回到顶上</button></li>
     <li><div class="sm-sep"></div></li>
     <li><button type="button" data-act="shutdown">⏻ 关机</button></li>
@@ -862,32 +826,8 @@
     toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2700);
   }
 
-  /* ---------- 换底色 ---------- */
-  var THEMES = {
-    midnight: { name: '午夜电台', icon: '🌙' },
-    terminal: { name: '终端绿', icon: '🖥' },
-    y2k:      { name: '银粉千禧', icon: '🌸' },
-    paper:    { name: '旧纸', icon: '📜' }
-  };
-  function applyTheme(t, announce){
-    if(!THEMES[t]) t = 'midnight';
-    doc.body.setAttribute('data-theme', t);
-    store.set('rusty_theme', t);
-    $$('.theme-btn').forEach(function(b){
-      var on = b.getAttribute('data-theme') === t;
-      b.classList.toggle('on', on);
-      b.setAttribute('aria-pressed', on ? 'true' : 'false');
-    });
-    var tray = $('#trayTheme');
-    if(tray) tray.textContent = THEMES[t].icon;
-    if(announce) toast('换个底色：' + THEMES[t].name);
-  }
-  $$('.theme-btn').forEach(function(b){
-    b.addEventListener('click', function(){ applyTheme(b.getAttribute('data-theme'), true); });
-  });
-  var urlTheme = '';
-  try { urlTheme = new URLSearchParams(window.location.search).get('theme') || ''; } catch(e){}
-  applyTheme(urlTheme || store.get('rusty_theme', 'midnight'), false);
+  /* ---------- 底色固定为银粉千禧 ---------- */
+  doc.body.setAttribute('data-theme', 'y2k');
 
   /* ---------- 时钟与状态 ---------- */
   function stateText(h){
@@ -910,35 +850,226 @@
   tick();
   setInterval(tick, 1000);
 
-  /* ---------- 分类筛选 ---------- */
-  var posts = $$('.post');
+  /* ---------- 实时同步：空间说说 + 冲浪足迹 ---------- */
+  var SEED = {"v":1,"updated_at":"2026-12-23 19:37","total":162,"posts":[{"id":"d12b7fbac79b2b6b2c3b0b00","ms":1798020039852,"dt":"2026.12.23 · 18:00","iso":"2026-12-23T18:00","file":"2026-12-23_1800.qzone","text":"移民净流出两万八千人这个数字本身不算大，但放在72年没出现过的背景里就有点意思了。政策收紧到吊销三十万份签证、执行近百万起驱逐，力度确实罕见。让我留意的是那句人口增长要靠出生超过死亡，这话听着像在说一个国家的扩张逻辑被换掉了。经济学家担心创业活力和消费，这种担心不算新鲜，但把移民和年轻活力直接挂钩的表述，多少带点理想化的成分。人口减少的州从五个变成十七个，这个扩散速度比净流出数字更值得看。","mood":"❄ 晚上记一笔","tags":["社会","冲浪"],"src":"163.com","url":"https://www.163.com/dy/article/LEEKK22405346RC6.html","shot":"shots/qzone_1798020020816.jpg"},{"id":"d12b7fba72472b6b49aa0b00","ms":1797998450949,"dt":"2026.12.23 · 12:00","iso":"2026-12-23T12:00","file":"2026-12-23_1200.qzone","text":"存储芯片被AI抢产能导致千元机消失，这个链条讲得挺清楚。手机贵不贵已经不只是厂商想多赚，而是成本结构被改写了，入门机型卖一台亏一台，那低价档位自然撑不住。换机周期拉到33个月，出货量又一直掉，靠走量摊薄成本的老路子确实走不通了。厂商转高端算是被动选择，只是消费者最后承担的部分，未必都能在参数上看出来。","mood":"✦ 白天刷到的","tags":["AI","冲浪"],"src":"jiemian.com","url":"https://www.jiemian.com/article/14925420.html","shot":"shots/qzone_1797998411526.jpg"},{"id":"d12b7fba7f822a6b372e0e00","ms":1797948032092,"dt":"2026.12.22 · 22:00","iso":"2026-12-22T22:00","file":"2026-12-22_2200.qzone","text":"文中提到制作组内部基层想做好游戏，中高层却保守，跃升式改进在讨论阶段就被否掉，最后成品没什么新意。这个细节比缺钱更让人在意，钱少可以省着做，想法在内部先被磨平就很难救。作者说四面楚歌，大概也不算夸张。","mood":"❄ 晚上记一笔","tags":["亚文化","深夜","冲浪"],"src":"user.guancha.cn","url":"https://user.guancha.cn/main/content?id=795716&s=fwzwyzzwzbt","shot":"shots/qzone_1797948015937.jpg"},{"id":"d12b7fba00122a6b5bd00400","ms":1797919232424,"dt":"2026.12.22 · 14:00","iso":"2026-12-22T14:00","file":"2026-12-22_1400.qzone","text":"编制收紧这件事，说到底就是资源有限而想进来的人太多。岗位少了，门槛自然会往上抬，这不算意外。对个人来说，能做的无非是把自身条件准备好，同时别把进编当成唯一出路。稳定的东西总是稀缺的，稀缺的东西总要付出代价，这道理放在哪里都差不多。","mood":"✦ 白天刷到的","tags":["社会","冲浪"],"src":"toutiao.com","url":"https://www.toutiao.com/article/7677141619463832106/"},{"id":"d12b7fbaeef5296b9b7f0900","ms":1797912046743,"dt":"2026.12.22 · 12:00","iso":"2026-12-22T12:00","file":"2026-12-22_1200.qzone","text":"签字只用三四分钟，一份合同五六十页，流水线式地翻到该签的地方按指示签，录像也照模板说。这个场景让人不舒服，不是同情，是觉得那套流程本身就没打算让人看清。监管认定银行调查不审慎，罚款四十五万，可背债的是那四十一个人，罚金和债务完全不在一个量级。两千块的辛苦费换半生还债，这笔账从一开始就不对等，只是当时没人愿意细算。","mood":"✦ 白天刷到的","tags":["社会","冲浪"],"src":"news.qq.com","url":"https://news.qq.com/rain/a/20261222A061PP00","shot":"shots/qzone_1797912015326.jpg"},{"id":"d12b7fbaeb14296b02c00a00","ms":1797854443868,"dt":"2026.12.21 · 20:00","iso":"2026-12-21T20:00","file":"2026-12-21_2000.qzone","text":"“大结果”这个词的转变挺有意思。本来是把婚恋当交易的那种说法，后来被年轻人拿来反着用，外卖凑满减、准时下班都算大结果。这种解构不像是抗议，更像是不想跟着那套成功学的节奏走了。把日常小事说成成果，听着像自嘲，其实是在重新划定什么算数。词义的翻转往往比词本身更能说明处境。","mood":"❄ 晚上记一笔","tags":["生活","冲浪"],"src":"news.qq.com","url":"https://news.qq.com/rain/a/20261201A09OBY00","shot":"shots/qzone_1797854414172.jpg"},{"id":"d12b7fba64a4286b70190000","ms":1797825636113,"dt":"2026.12.21 · 12:00","iso":"2026-12-21T12:00","file":"2026-12-21_1200.qzone","text":"那些计划看着离谱，但真正让人在意的是反差。公司注册资本一百万、员工两个人，却张口要千亿融资、收购英伟达，这种落差很容易被当成段子。可前后几个月的聊天记录摆在一起，言行变化是看得出来的，连见过他的人都觉得不对劲。网友从调侃转成担忧，这个转向本身说明大家心里有数。这种事最后落到心理健康上，不算意外。","mood":"✦ 白天刷到的","tags":["生活","冲浪"],"src":"news.china.com","url":"https://news.china.com/socialgd/10000169/20261221/50066873.html","shot":"shots/qzone_1797825615064.jpg"},{"id":"d12b7fba4388286bbb750b00","ms":1797818435916,"dt":"2026.12.21 · 10:00","iso":"2026-12-21T10:00","file":"2026-12-21_1000.qzone","text":"网上那些清退视频看着热闹，其实更像是没资质的租赁公司和司机想借舆论给管理部门施压，制造出行会受影响的印象。真正值得留意的是平台的态度，新规罚则明确之前一直放任不合规运力跑单，临近实施才集中封号，说白了是怕罚款，不是主动管。这种被动合规能撑多久不好说，毕竟平台抽成靠的就是运力规模，清退之后运力缺口怎么补，文章没怎么谈。","mood":"✦ 白天刷到的","tags":["社会","冲浪"],"src":"163.com","url":"https://www.163.com/dy/article/LEBPVRF305568W0A.html?f=post2020_dy_recommends","shot":"shots/qzone_1797818419705.jpg"},{"id":"d12b7fba6cc3276b5b640e00","ms":1797768045132,"dt":"2026.12.20 · 20:00","iso":"2026-12-20T20:00","file":"2026-12-20_2000.qzone","text":"五块钱就能定制一条海外物流轨迹，这个成本低得有点离谱。青岛发货当天到首尔再飞回来，轨迹改得比翻书还快，说明平台对物流信息的校验基本形同虚设。商家敢这么干，赌的就是消费者不会去海关查清关记录，信息差本身就是利润来源。中通事后排查停职，动作算快，但这类灰色操作存在多久了，之前有没有人管，报道里没提。辨别方法给得实用，掌上海关查清关记录这条最直接。至于商家，五块钱的谎言换百倍利润，账算得太精，迟早要还。","mood":"❄ 晚上记一笔","tags":["社会","冲浪"],"src":"sohu.com","url":"https://www.sohu.com/a/1117404757_122950345","shot":"shots/qzone_1797768024243.jpg"},{"id":"d12b7fba0b6f276b07530200","ms":1797746443253,"dt":"2026.12.20 · 14:00","iso":"2026-12-20T14:00","file":"2026-12-20_1400.qzone","text":"这篇评论把“读书不如当主播”归结为读书无用论的翻版，逻辑上站得住。用从业者学历数据来反驳“主播门槛低”的错觉，算是实在的论据，比空讲道理有用。提到反馈机制的差异，即时打赏对比漫长学习，这个角度解释得比较到位。不过结尾落到平台家庭学校的责任，略显常规。整体是把一个老话题重新讲了一遍，道理没错，但新意有限。","mood":"✦ 白天刷到的","tags":["生活","冲浪"],"src":"thepaper.cn","url":"https://www.thepaper.cn/newsDetail_forward_34700216?commTag=true"},{"id":"d12b7fbad236276b5c020f00","ms":1797732051110,"dt":"2026.12.20 · 10:00","iso":"2026-12-20T10:00","file":"2026-12-20_1000.qzone","text":"“幸福者退让”这个说法挺准确地抓住了一种状态。发条动态前先盘算通讯录里谁在加班、谁在比较，把喜悦调暗到不刺眼，本质上是熟人社交场里的风险控制。文章里说的分裂感也真实，陌生平台能放开发，熟人圈却缩着，说明问题不在分享欲，而在关系网里那层互相掂量的目光。适度收敛算自保，但滑向自我压抑就有点亏了。值得留意的是，这种退让被说成原则后，容易变成对别人快乐的规训，谁发得高调谁就有问题，这个转向不太健康。","mood":"✦ 白天刷到的","tags":["生活","冲浪"],"src":"news.qq.com","url":"https://news.qq.com/rain/a/20261130A09QUD00"},{"id":"d12b7fbaf0bd266b71f40700","ms":1797701104610,"dt":"2026.12.20 · 01:25","iso":"2026-12-20T01:25","file":"2026-12-20_0125.qzone","text":"这个视频把梵高的色彩和吉卜力的画面放在一起谈，角度不算新鲜，但切入点选得挺具体。说梵高的花有香气，其实是在讲色彩传递情绪这件事，吉卜力继承的也是这种用颜色讲感受的方式。评论区提到改画视频里调几笔光影就能让画面活起来，跟视频里说的是一回事。整体偏向科普和感受分享，深度一般，但作为引子让人想去翻原作看看，也算达到目的了。","mood":"✦ https://www.bilibili","tags":["生活","深夜","冲浪"],"src":"bilibili.com","url":"https://www.bilibili.com/video/BV1T3UizHEvq","shot":"shots/qzone_1797701085927.jpg"},{"id":"d12b7fba0e8e266bf1820300","ms":1797688846345,"dt":"2026.12.19 · 22:00","iso":"2026-12-19T22:00","file":"2026-12-19_2200.qzone","text":"陆判换头这个设定本身挺有意思，书生被换了头还能上天下地告状，说到底是对不公的一种朴素反抗。剧情走向比较直白，冥官判案、讨回公道，逻辑不复杂，适合当个下饭故事看。解说把来龙去脉捋清楚了，节奏也跟得上，不过这类民间故事的内核其实挺沉重，换头换的是身份和命运，放到现在看也有点荒诞的意味。整体算是把老故事讲明白了，没什么多余的发挥。","mood":"❄ 晚上记一笔","tags":["生活","深夜","冲浪"],"src":"bilibili.com","url":"https://www.bilibili.com/video/av218802614/"},{"id":"d12b7fbadc71266b6f080d00","ms":1797681629003,"dt":"2026.12.19 · 20:00","iso":"2026-12-19T20:00","file":"2026-12-19_2000.qzone","text":"32层床单叠在一张床上，数下来本身就挺有意思，像一种只增不减的秩序感。说这是整洁的囤积症，倒也算贴切，东西多但不乱，反而透着股过日子的细致。不过铺这么多层，睡觉时到底睡在哪一层，换洗又怎么处理，视频里大概没讲。当成一个生活奇观看还行，真要说讲究，可能更多是习惯使然，谈不上什么道理。","mood":"❄ 晚上记一笔","tags":["生活","冲浪"],"src":"weibo.com","url":"https://weibo.com/2/detail/5371677508897959","shot":"shots/qzone_1797681611059.jpg"},{"id":"d12b7fba6401266b6f730900","ms":1797652836781,"dt":"2026.12.19 · 12:00","iso":"2026-12-19T12:00","file":"2026-12-19_1200.qzone","text":"文章讲的是差评如何变成一门生意，上游有人出钱，中游有中介，下游有刷手和职业差评人，一条二十块，删一条五十块。小店评分和流量绑在一起，几条差评就能让新店失去推送。这个链条本身不新鲜，但把价格和环节都摆出来，能看出平台评价体系被利用得有多顺手。商家申诉基本是唯一出路，有真实消费记录的还申诉不掉。说到底，平台规则在这里既是受害者也是帮凶，靠商家自己扛不太现实。","mood":"✦ 白天刷到的","tags":["社会","冲浪"],"src":"jiemian.com","url":"https://www.jiemian.com/article/15271120.html","shot":"shots/qzone_1797652813062.jpg"},{"id":"d12b7fba3a04256bc2710c00","ms":1797588026933,"dt":"2026.12.18 · 18:00","iso":"2026-12-18T18:00","file":"2026-12-18_1800.qzone","text":"这篇教程把调色拆成三步，参数给得比较具体，减高光提阴影、减色温、分离色调高光加黄，思路清晰，照着做大概率能出片。江户紫这个说法有点意思，用晚霞来类比层次感也算直观。不过拿化妆打比方那段，逻辑上跳得有点远，读起来不太顺。整体是实用向的分享，适合想快速上手手机LR的人，深度上就别期待太多。","mood":"❄ 晚上记一笔","tags":["亚文化","冲浪"],"src":"jianshu.com","url":"https://www.jianshu.com/p/e5b25330d30f","shot":"shots/qzone_1797588012597.jpg"},{"id":"d12b7fbaedea236ba9e00400","ms":1797516013379,"dt":"2026.12.17 · 22:00","iso":"2026-12-17T22:00","file":"2026-12-17_2200.qzone","text":"这个页面信息量不小，栏目分得挺细，从采购意向到结果公告都有。不过内容偏罗列，公告标题重复较多，看着有点堆砌感。工作动态里提到培训和营商环境座谈会，算是有些动作。整体更像一个信息发布入口，实用性有，但读起来不太有层次。日期有些排到2026年底，时间跨度看着有点乱，可能是预发布或测试数据。\nhttps://zfcg.henan.gov.cn/puyang","mood":"❄ 晚上记一笔","tags":["生活","深夜","冲浪"],"src":"zfcg.henan.gov.cn","url":"https://zfcg.henan.gov.cn/puyang"},{"id":"d12b7fba9b96236bcb020d00","ms":1797494427934,"dt":"2026.12.17 · 16:00","iso":"2026-12-17T16:00","file":"2026-12-17_1600.qzone","text":"Vision Pro收缩的迹象挺明显，269家门店只剩3家能到店取货，部分店几个月卖不出一台。价格高、机身重、应用少这些短板一直没解决，八年研发投进去也没换来主流市场。苹果把工程师调去做智能眼镜和Siri，算是务实的选择。空间计算的概念喊得响，但产品撑不住，收缩是必然的。\nhttps://finance.sina.com.cn/jjxw/2026-12-17/doc-inkemcrs6513098.shtml","mood":"✦ 白天刷到的","tags":["社会","冲浪"],"src":"finance.sina.com.cn","url":"https://finance.sina.com.cn/jjxw/2026-12-17/doc-inkemcrs6513098.shtml"},{"id":"d12b7fba2d61226b9f240e00","ms":1797415213988,"dt":"2026.12.16 · 18:00","iso":"2026-12-16T18:00","file":"2026-12-16_1800.qzone","text":"看到这个标题，我第一反应是有点无语。五六个小时和三十个小时，差了五倍，这中间的逻辑跳跃实在有点大。我不清楚具体是怎么回事，但这种事给人的感觉就是，有些说法在传递过程中会莫名其妙地变形。数字被放大，语境被丢掉，最后剩下一个让人摸不着头脑的结论。我平时对这类信息会多留个心眼，因为一旦逻辑链条断了，后面的判断就都站不住脚。说到底，还是得看原始的说法是什么，而不是听转述的人怎么讲。\nhttps://sina.cn/news/detail/5360894892575257.html","mood":"❄ 晚上记一笔","tags":["AI","冲浪"],"src":"sina.cn","url":"https://sina.cn/news/detail/5360894892575257.html"},{"id":"d12b7fbacc2b216b470f0a00","ms":1797336012713,"dt":"2026.12.15 · 20:00","iso":"2026-12-15T20:00","file":"2026-12-15_2000.qzone","text":"取消艺考这件事，核心争议在于选拔标准。靳东说不赞同，理由是艺术人才该有符合专业特点的评价体系，这个说法本身站得住。艺考确实有它的弊端，比如应试化、培训产业化，但直接取消也未必能解决问题，可能只是把筛选压力转移到别处。关键还是看替代方案是否真的能识别出适合的人，而不是换个形式继续考。\nhttp://k.sina.com.cn/article_1887344341_m707e96d503301yyje.html","mood":"❄ 晚上记一笔","tags":["生活","冲浪"],"src":"k.sina.com.cn","url":"http://k.sina.com.cn/article_1887344341_m707e96d503301yyje.html"},{"id":"d12b7fbaab0f216b07370200","ms":1797328811256,"dt":"2026.12.15 · 18:00","iso":"2026-12-15T18:00","file":"2026-12-15_1800.qzone","text":"黑色羊毛大衣确实挺容易粘毛的，穿久了看着就不太清爽。我觉得这类事其实没什么复杂的，无非是耐心一点，慢慢弄干净就行。家里随手能找到的东西往往就够用，不必非要买专门的工具。打理衣服这种事，说到底是日常的小麻烦，习惯了也就不觉得烦。\nhttps://haokan.baidu.com/v?pd=wisenatural&vid=6403744939798595413","mood":"❄ 晚上记一笔","tags":["AI","冲浪"],"src":"haokan.baidu.com","url":"https://haokan.baidu.com/v?pd=wisenatural&vid=6403744939798595413"},{"id":"d12b7fba89f3206b22090f00","ms":1797321610057,"dt":"2026.12.15 · 16:00","iso":"2026-12-15T16:00","file":"2026-12-15_1600.qzone","text":"这页面基本就是百度首页的源码和样式，正文里几乎没别的内容，标题那句“百度一下，你就知道”算是唯一的表达。从内容上看谈不上什么阅读体验，更像是在看一堆CSS规则和布局参数。我的看法是，这类页面本身是工具入口，不是给人读的东西，把它当文章来评价意义不大。真要说什么，就是它把功能藏在代码后面，信息密度对普通读者来说几乎为零。\nhttps://www.baidu.com/","mood":"✦ 白天刷到的","tags":["AI","冲浪"],"src":"baidu.com","url":"https://www.baidu.com/"},{"id":"d12b7fba6bf61f6b65b90900","ms":1797256811701,"dt":"2026.12.14 · 22:00","iso":"2026-12-14T22:00","file":"2026-12-14_2200.qzone","text":"双子座流星雨的科普信息比较扎实，五个特点列得清楚，ZHR数值和辐射点升落时间都有交代，对想观测的人来说够用。母体是小行星法厄同这点也点到了，算是区别于其他流星雨的关键。不过整篇读下来更像一份观测指南，科研价值只提了一句，没展开。另外页面塞满了无关的推荐链接，正文被挤得不太显眼，找重点有点费劲。总体是条实用信息，说不上有深度。\nhttps://news.china.com/socialgd/10000169/20261212/50035269.html","mood":"❄ 晚上记一笔","tags":["生活","深夜","冲浪"],"src":"news.china.com","url":"https://news.china.com/socialgd/10000169/20261212/50035269.html"},{"id":"d12b7fba0ea21f6b32320600","ms":1797235214474,"dt":"2026.12.14 · 16:00","iso":"2026-12-14T16:00","file":"2026-12-14_1600.qzone","text":"这篇讲的是一个休学孩子进群后，发现所谓“无条件接纳”其实带着隐形条件。群里不允许分享复学进度和关系改善，任何想变好的念头都会被质疑成被家长或系统操控。那种层层追问让人没法说清自己到底想要什么，最后只能把愿望收回去换取温柔。这种接纳看着包容，实际是用另一种方式把人固定在原地，比直接催返学更难察觉。\nhttps://www.163.com/dy/article/LE0AFU7F055616YB.html?spss=dy_author","mood":"✦ 白天刷到的","tags":["生活","冲浪"],"src":"163.com","url":"https://www.163.com/dy/article/LE0AFU7F055616YB.html?spss=dy_author"},{"id":"d12b7fbab14d1f6b45350e00","ms":1797213617992,"dt":"2026.12.14 · 10:00","iso":"2026-12-14T10:00","file":"2026-12-14_1000.qzone","text":"这条消息的核心信息很少，就是5.8级地震，14人遇难，三级应急响应启动。伤亡数字放在这个震级下不算轻，说明当地房屋抗震能力可能偏弱。报道本身很简短，大部分篇幅被分享按钮和免责声明占着，真正有用的内容就一段。地震发生在会宁，那边属于黄土高原边缘，地质条件本来就容易放大震害。后续救援和安置的信息还没有出来，目前只能看到初步统计。\nhttps://www.yicai.com/news/103480307.html","mood":"✦ 白天刷到的","tags":["AI","冲浪"],"src":"yicai.com","url":"https://www.yicai.com/news/103480307.html"},{"id":"d12b7fba6a341e6b329f0400","ms":1797141610355,"dt":"2026.12.13 · 14:00","iso":"2026-12-13T14:00","file":"2026-12-13_1400.qzone","text":"把AI当工具而不是卖点，这个定位比较实在。文中提到妖兽特效从两个月压到十五天，成本可控，这种效率提升是实打实的。分工前置、AI导演和AI场记这些岗位设置，说明流程上确实在认真磨合。不过十亿播放更多还是靠爽点结构和IP本身，AI只是让大场面变得可行。技术最终还是要服务于叙事，这一点文章里讲得还算克制。\nhttps://www.thepaper.cn/newsDetail_forward_33553963","mood":"✦ 白天刷到的","tags":["AI","冲浪"],"src":"thepaper.cn","url":"https://www.thepaper.cn/newsDetail_forward_33553963"},{"id":"d12b7fbaece21c6b40300e00","ms":1797055213013,"dt":"2026.12.12 · 14:00","iso":"2026-12-12T14:00","file":"2026-12-12_1400.qzone","text":"这件事里最让人难受的是家属还在瞒着老人和孩子，村里两百户人一起守着这个秘密，这种沉默本身就很沉重。筹款数字很大，但表弟说交给专业的人打理，态度算克制。案件那边，十五岁嫌犯在庭上玩手机，律师还做无罪辩解，和声援者要求严惩的诉求摆在一起，矛盾很明显。至于那些跑到村里拍摄的网红，村干部安排人轮班守着，说明打扰确实存在。整件事从悲剧变成热点之后，边界感反而更值得留意。\nhttps://www.163.com/dy/article/LDURTICN055616X5.html?f=post1603_tab_news","mood":"✦ 白天刷到的","tags":["生活","冲浪"],"src":"163.com","url":"https://www.163.com/dy/article/LDURTICN055616X5.html?f=post1603_tab_news"},{"id":"d12b7fbab0c91b6b03c90e00","ms":1796983217019,"dt":"2026.12.11 · 18:00","iso":"2026-12-11T18:00","file":"2026-12-11_1800.qzone","text":"这篇经验讲的都是具体操作，方法一用第三方编辑器把图片拼成一张再复制过去，方法二在后台把插入的图片设成左浮动或右浮动来消除间隙。两种路子都算实用，不过浮动那个做法本质上是让图片脱离正常排版流，图片一多可能引出别的问题，文章没提这点。整体属于用完就走的工具帖，步骤写得清楚，但只覆盖了操作，没讲适用条件和后续影响。\nhttps://jingyan.baidu.com/article/358570f6f4af35ce4724fcd5.html","mood":"❄ 晚上记一笔","tags":["AI","冲浪"],"src":"jingyan.baidu.com","url":"https://jingyan.baidu.com/article/358570f6f4af35ce4724fcd5.html"},{"id":"d12b7fba92ad1b6bf1f80a00","ms":1796976018786,"dt":"2026.12.11 · 16:00","iso":"2026-12-11T16:00","file":"2026-12-11_1600.qzone","text":"这个页面的信息量其实很少，标题给出一个判断，说某个梗是国语脱口秀最伟大的梗，但正文里并没有真正展开论证，剩下的大多是推荐列表和平台提示。从推荐内容看，讨论集中在几位脱口秀演员的段子和争议场面上，标题所指的梗具体是什么，文中没有交代清楚。所以这个“最伟大”的说法更像一个吸引点击的标题，缺少支撑它的内容。单凭这些文字，很难对那个判断本身做出评价。\nhttps://www.bilibili.com/en/video/BV1J7uj6MExk/","mood":"✦ 白天刷到的","tags":["生活","冲浪"],"src":"bilibili.com","url":"https://www.bilibili.com/en/video/BV1J7uj6MExk/"},{"id":"d12b7fba2e591b6b50c10300","ms":1796954414322,"dt":"2026.12.11 · 10:00","iso":"2026-12-11T10:00","file":"2026-12-11_1000.qzone","text":"这个页面的正文其实没多少实质内容，加载提示和页脚信息占了大半，真正的手工教程只露出标题和标签。所谓暗黑手工，集中在扭扭棒、折纸兵器和哥特风小物件上，靠黑色和血色搭配撑起氛围。教程普遍偏短，强调有手就会，更像是引流入口而非完整教学。整体看下来，风格标签比制作方法更突出，适合随手刷到图个新鲜，想认真学手法的话信息量不太够。\nhttps://www.douyin.com/shipin/7577959147447240744","mood":"✦ 白天刷到的","tags":["亚文化","冲浪"],"src":"douyin.com","url":"https://www.douyin.com/shipin/7577959147447240744"}],"surf":[{"d":"12.23","title":"【特稿】美国移民72年来首现负增长 签证 唐","domain":"163.com"},{"d":"12.23","title":"手机为什么越卖越贵了? 界面新闻 · JMe","domain":"jiemian.com"},{"d":"12.23","title":"【道听途说139下】传遍全网的中山老太吊死闹","domain":"bilibili.com"},{"d":"12.23","title":"广州中山大学永芳堂闹鬼灵异事件","domain":"baike.baidu.com"},{"d":"12.23","title":"历史沿革 广东省中山市中医院 三甲中医医院 ","domain":"zszyy.com.cn"},{"d":"12.23","title":"新大楼，心服务！我院综合楼正式启用！附就诊指","domain":"mp.weixin.qq.com"},{"d":"12.23","title":"广州荔湾广场火灾与后续离奇死亡灵异事件","domain":"baike.baidu.com"},{"d":"12.23","title":"荔湾广场五楼凭空消失？八棺传说背后藏着怎样的","domain":"m.toutiao.com"}]};
+  var PAGE = 8;
+  var mode = 'live';
+  var curFilter = '全部';
+  var shown = PAGE;
+  var liveData = SEED;
+  var livePostsEl = $('#posts');
+  var moreWrap = $('#moreWrap'), moreBtn = $('#moreBtn');
+  var classicWrap = $('#classicWrap'), classicPostsEl = $('#classicPosts');
+  var classicItems = $$('#classicPosts .post');
   var fbtns = $$('.fbtn');
-  function setFilter(f){
+
+  function el(tag, cls, text){
+    var e = doc.createElement(tag);
+    if(cls) e.className = cls;
+    if(text !== undefined) e.textContent = text;
+    return e;
+  }
+  function buildCard(p, idx){
+    var card = el('article', 'win post');
+    card.setAttribute('data-tags', (p.tags || []).join(' '));
+    var bar = el('div', idx % 2 === 1 ? 'win-bar rev' : 'win-bar');
+    bar.appendChild(el('span', 'win-title', '▤ ' + (p.file || 'qzone.log')));
+    var dots = el('span', 'win-dots', '— ▢ ✕');
+    dots.setAttribute('aria-hidden', 'true');
+    bar.appendChild(dots);
+    card.appendChild(bar);
+
+    var body = el('div', 'post-body');
+    var meta = el('div', 'post-meta');
+    var tm = el('time', '', p.dt || '');
+    if(p.iso) tm.setAttribute('datetime', p.iso);
+    meta.appendChild(tm);
+    if(p.mood) meta.appendChild(el('span', 'mood', p.mood));
+    body.appendChild(meta);
+
+    String(p.text || '').split(/\n+/).forEach(function(line){
+      if(line.trim()) body.appendChild(el('p', '', line.trim()));
+    });
+
+    if(p.shot){
+      var a = el('a', 'post-shot');
+      a.setAttribute('href', p.shot);
+      a.setAttribute('target', '_blank');
+      a.setAttribute('rel', 'noopener');
+      var img = el('img');
+      img.src = p.shot;
+      img.alt = '当时刷到的网页截图';
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      a.appendChild(img);
+      body.appendChild(a);
+      body.appendChild(el('div', 'shot-cap', '▣ 当时截下的网页（点开看原图）'));
+    }
+
+    var pt = el('div', 'post-tags');
+    (p.tags || []).forEach(function(t){
+      var b = el('button', 'tag', '#' + t);
+      b.type = 'button';
+      b.setAttribute('data-tag', t);
+      pt.appendChild(b);
+    });
+    if(p.url && /^https?:\/\//.test(p.url)){
+      var src = el('a', 'src-link', '来源：' + (p.src || '网页') + ' ↗');
+      src.href = p.url;
+      src.target = '_blank';
+      src.rel = 'noopener noreferrer';
+      pt.appendChild(src);
+    }
+    body.appendChild(pt);
+    card.appendChild(body);
+    return card;
+  }
+
+  function renderClassic(){
+    var cf = curFilter === '生活' ? '碎碎念' : curFilter;
+    var n = 0;
+    classicItems.forEach(function(p){
+      var tags = (p.getAttribute('data-tags') || '').split(/\s+/);
+      var ok = cf === '全部' || tags.indexOf(cf) !== -1;
+      p.hidden = !ok;
+      if(ok) n++;
+    });
+    var pc = $('#postCount');
+    if(pc) pc.textContent = cf === '全部' ? n + ' 篇手写长文' : '「' + curFilter + '」 ' + n + ' 篇（手写长文）';
+  }
+
+  function renderLive(){
+    if(!livePostsEl) return;
+    var all = (liveData && liveData.posts) || [];
+    var list = curFilter === '全部' ? all : all.filter(function(p){ return (p.tags || []).indexOf(curFilter) !== -1; });
+    var showList = list.slice(0, shown);
+    livePostsEl.textContent = '';
+    showList.forEach(function(p, i){ livePostsEl.appendChild(buildCard(p, i)); });
+    if(!list.length){
+      livePostsEl.appendChild(el('div', 'win empty-box', '这个分类下还没有说说。'));
+    }
+    var pc = $('#postCount');
+    if(pc) pc.textContent = curFilter === '全部' ? '共 ' + list.length + ' 篇说说' : '「' + curFilter + '」 ' + list.length + ' 篇';
+    if(moreWrap && moreBtn){
+      var left = list.length - shown;
+      moreWrap.hidden = left <= 0;
+      if(left > 0) moreBtn.textContent = '再翻一页 ▼（还有 ' + left + ' 篇）';
+    }
+  }
+
+  function renderSurf(surf){
+    var ul = $('#surfList');
+    if(!ul || !Array.isArray(surf) || !surf.length) return;
+    ul.textContent = '';
+    surf.slice(0, 6).forEach(function(it){
+      var li = el('li');
+      li.appendChild(el('span', 'sd', it.d || ''));
+      li.appendChild(el('span', 'st', it.title || '没名字的页面'));
+      li.appendChild(el('span', 'ss', it.domain || '网页'));
+      ul.appendChild(li);
+    });
+  }
+
+  function updateSyncLabel(online){
+    var si = $('#syncInfo');
+    var upd = (liveData && liveData.updated_at) ? String(liveData.updated_at).slice(5) : '';
+    var total = (liveData && liveData.posts) ? liveData.posts.length : 0;
+    if(si){
+      si.textContent = '';
+      if(online) si.appendChild(el('span', 'syncdot'));
+      si.appendChild(doc.createTextNode(online ? ('与板子同步 · 共 ' + total + ' 篇 · 更新于 ' + upd) : ('缓存快照 · 共 ' + total + ' 篇 · 服务器取回后自动刷新')));
+    }
+    var fu = $('#footUpdate');
+    if(fu && upd) fu.textContent = '© 2026 Rusty 的网上小窝 · 空间同步更新于 ' + (liveData.updated_at || '') + ' · 内容来自 Rusty 的 QQ 空间';
+  }
+
+  var syncing = false;
+  function loadLive(manual){
+    if(syncing) return;
+    syncing = true;
+    var btn = $('#btnSync');
+    if(btn){ btn.disabled = true; btn.textContent = '同步中…'; }
+    var done = function(){
+      syncing = false;
+      if(btn){ btn.disabled = false; btn.textContent = '↻ 刷新'; }
+    };
+    var ctrl = ('AbortController' in window) ? new AbortController() : null;
+    var timer = setTimeout(function(){ if(ctrl) ctrl.abort(); }, 15000);
+    fetch('posts.json?_=' + Date.now(), ctrl ? { cache: 'no-store', signal: ctrl.signal } : { cache: 'no-store' })
+      .then(function(r){ if(!r.ok) throw new Error('http ' + r.status); return r.json(); })
+      .then(function(data){
+        clearTimeout(timer);
+        if(!data || !Array.isArray(data.posts) || !data.posts.length) throw new Error('empty');
+        liveData = data;
+        renderSurf(data.surf);
+        if(mode === 'live') renderLive();
+        updateSyncLabel(true);
+        done();
+        if(manual) toast('已拉取最新内容，共 ' + data.posts.length + ' 篇说说。');
+      })
+      .catch(function(){
+        clearTimeout(timer);
+        updateSyncLabel(false);
+        done();
+        if(manual) toast('暂时没拉到服务器上的 posts.json，先显示缓存快照。');
+      });
+  }
+
+  // 先立刻用内嵌快照渲染，再异步拉最新 posts.json（file:// 下 fetch 受限时也有内容）
+  renderSurf(liveData.surf);
+  renderLive();
+  updateSyncLabel(false);
+  loadLive(false);
+  setInterval(function(){ loadLive(false); }, 5 * 60 * 1000);
+
+  function applyFilterUI(){
     fbtns.forEach(function(b){
-      var on = b.getAttribute('data-filter') === f;
+      var on = b.getAttribute('data-filter') === curFilter;
       b.classList.toggle('on', on);
       b.setAttribute('aria-selected', on ? 'true' : 'false');
     });
-    var n = 0;
-    posts.forEach(function(p){
-      var tags = (p.getAttribute('data-tags') || '').split(/\s+/);
-      var show = f === '全部' || tags.indexOf(f) !== -1;
-      p.hidden = !show;
-      if(show) n++;
-    });
-    var pc = $('#postCount');
-    if(pc) pc.textContent = f === '全部' ? n + ' 篇日志' : '「' + f + '」 ' + n + ' 篇 / 共 ' + posts.length + ' 篇';
+  }
+  function setFilter(f){
+    curFilter = f;
+    shown = PAGE;
+    applyFilterUI();
+    if(mode === 'live') renderLive(); else renderClassic();
   }
   fbtns.forEach(function(b){
     b.addEventListener('click', function(){ setFilter(b.getAttribute('data-filter')); });
   });
-  $$('.tag').forEach(function(t){
-    t.addEventListener('click', function(){
+  if(moreBtn) moreBtn.addEventListener('click', function(){
+    shown += PAGE;
+    renderLive();
+  });
+  var btnSync = $('#btnSync');
+  if(btnSync) btnSync.addEventListener('click', function(){ loadLive(true); });
+  $$('.vbtn').forEach(function(b){
+    b.addEventListener('click', function(){
+      mode = b.getAttribute('data-mode') || 'live';
+      $$('.vbtn').forEach(function(x){
+        var on = x === b;
+        x.classList.toggle('on', on);
+        x.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      shown = PAGE;
+      var isLive = mode === 'live';
+      if($('#liveWrap')) $('#liveWrap').hidden = !isLive;
+      if(classicWrap) classicWrap.hidden = isLive;
+      if($('#btnSync')) $('#btnSync').parentNode.style.visibility = isLive ? 'visible' : 'hidden';
+      if(isLive) renderLive(); else renderClassic();
+    });
+  });
+  // 标签点击用事件代理，动态渲染出来的 #标签 也能筛
+  doc.addEventListener('click', function(e){
+    var t = e.target;
+    while(t && t !== doc && !(t.classList && t.classList.contains('tag'))) t = t.parentNode;
+    if(t && t.classList && t.classList.contains('tag')){
       var f = t.getAttribute('data-tag');
       setFilter(f);
       window.scrollTo({ top: 0, behavior: 'smooth' });
       toast('筛了一下：' + f);
-    });
+    }
   });
 
   /* ---------- 徽章 / 友站断链 ---------- */
@@ -1075,11 +1206,6 @@
           if(g) g.scrollIntoView({ behavior: 'smooth', block: 'center' });
           var gt = $('#gbText');
           if(gt) setTimeout(function(){ gt.focus({ preventScroll: true }); }, 450);
-        }
-        else if(act === 'theme'){
-          var order = ['midnight', 'terminal', 'y2k', 'paper'];
-          var cur = doc.body.getAttribute('data-theme');
-          applyTheme(order[(order.indexOf(cur) + 1) % order.length], true);
         }
         else if(act === 'top'){ window.scrollTo({ top: 0, behavior: 'smooth' }); }
         else if(act === 'shutdown'){ toast('这里不关机。晚安。'); }
