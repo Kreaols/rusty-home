@@ -277,8 +277,8 @@
   @keyframes pulseDot{50%{opacity:.35}}
 
   .about-top{display:flex;align-items:center;gap:12px;margin-bottom:12px}
-  .avatar{flex:0 0 58px;width:58px;height:58px;padding:3px;background:#120d33;border:2px solid var(--line);box-shadow:2px 2px 0 var(--shadow)}
-  .avatar svg{display:block;width:100%;height:100%}
+  .avatar{flex:0 0 72px;width:72px;height:72px;padding:2px;background:var(--panel);border:2px solid var(--line);box-shadow:2px 2px 0 var(--shadow)}
+  .avatar img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 22%}
   .about-id{font-family:var(--font-ui);font-size:12.5px;line-height:1.55;color:var(--ink)}
   .about-id strong{font-size:15px;letter-spacing:.5px;color:var(--cyan)}
   .about-id .dim{font-size:10.5px;font-family:var(--font-mono),"Microsoft YaHei",monospace}
@@ -704,26 +704,8 @@
         <div class="win-bar"><span class="win-title">▣ about.txt</span><span class="win-dots" aria-hidden="true">— ▢ ✕</span></div>
         <div class="side-body">
           <div class="about-top">
-            <div class="avatar" aria-hidden="true">
-              <svg viewBox="0 0 14 14" shape-rendering="crispEdges">
-                <rect width="14" height="14" fill="#191440"/>
-                <rect x="3" y="1" width="8" height="1" fill="#241c4e"/>
-                <rect x="2" y="2" width="10" height="2" fill="#241c4e"/>
-                <rect x="1" y="3" width="2" height="8" fill="#241c4e"/>
-                <rect x="11" y="3" width="2" height="8" fill="#241c4e"/>
-                <rect x="4" y="2" width="2" height="1" fill="#43378f"/>
-                <rect x="3" y="3" width="8" height="1" fill="#2e2462"/>
-                <rect x="3" y="4" width="8" height="7" fill="#ffdfcc"/>
-                <rect x="5" y="7" width="1" height="2" fill="#3c2f8f"/>
-                <rect x="8" y="7" width="1" height="2" fill="#3c2f8f"/>
-                <rect x="3" y="9" width="1" height="1" fill="#ff9fc8"/>
-                <rect x="10" y="9" width="1" height="1" fill="#ff9fc8"/>
-                <rect x="6" y="10" width="2" height="1" fill="#b85a6a"/>
-                <rect x="6" y="11" width="2" height="1" fill="#f3c9b4"/>
-                <rect x="2" y="12" width="10" height="2" fill="#171232"/>
-                <rect x="6" y="12" width="2" height="1" fill="#efeaff"/>
-                <rect x="12" y="4" width="1" height="2" fill="#ffd76a"/>
-              </svg>
+            <div class="avatar">
+              <img src="avatar.jpg" alt="Rusty 的头像" width="68" height="68">
             </div>
             <div class="about-id">
               <strong>Rusty</strong><br>
