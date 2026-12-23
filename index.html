@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>☆极致美学官网☆ - 国际顶级极简美学展示</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "SimSun", "宋体", serif;
+    background-color: #8a7d1e;
+    background-image:
+      repeating-linear-gradient(60deg, rgba(40,120,20,.55) 0 4px, transparent 4px 11px),
+      repeating-linear-gradient(-45deg, rgba(190,150,20,.7) 0 6px, rgba(90,110,25,.7) 6px 12px),
+      radial-gradient(circle, #6b5b12 1.5px, transparent 2px);
+    background-size: 18px 18px, 14px 14px, 9px 9px;
+    color: #111;
+    overflow-x: hidden;
+    cursor: crosshair;
+  }
+
+  /* 顶部大绿条 + 蓝橙渐变横幅 */
+  .top-bar {
+    position: relative;
+    height: 158px;
+    background: linear-gradient(180deg, #00b800 0%, #008a00 60%, #00e000 100%);
+    border-bottom: 6px solid #3a4a12;
+    box-shadow: inset 0 -14px 0 #00ff00, inset 0 4px 0 #7aff7a;
+    overflow: hidden;
+  }
+  .brand-badge {
+    position: absolute;
+    left: 8px;
+    top: 8px;
+    padding: 10px 46px 12px 20px;
+    background: linear-gradient(180deg, #8fa824 0%, #4f600c 50%, #a3bf2a 100%);
+    color: #fff200;
+    font-family: "KaiTi", "STKaiti", "SimHei", serif;
+    font-size: 50px;
+    font-weight: 900;
+    letter-spacing: 6px;
+    border: 4px double #ffff00;
+    outline: 2px dashed #ff00ff;
+    transform: skewX(-14deg) rotate(-1deg);
+    box-shadow: 6px 7px 0 #ff0066, 12px 13px 0 #000000;
+    -webkit-text-stroke: 2px #ff0000;
+    text-shadow:
+      3px 3px 0 #0000ff,
+      6px 6px 0 #000000,
+      -3px -2px 0 #00ffff,
+      0 0 18px #ffff00;
+    z-index: 3;
+    animation: textPulse 0.9s infinite alternate ease-in-out;
+  }
+  @keyframes textPulse {
+    from { transform: skewX(-14deg) rotate(-1deg) scale(1); filter: hue-rotate(0deg); }
+    to { transform: skewX(-14deg) rotate(1deg) scale(1.05); filter: hue-rotate(25deg); }
+  }
+  .brand-badge span.star { color: #ffffff; -webkit-text-stroke: 2px #ff00ff; text-shadow: 0 0 12px #fff, 4px 4px 0 #000; }
+  .mini-nav {
+    position: absolute;
+    left: 44%;
+    top: 12px;
+    width: 30%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    z-index: 4;
+  }
+  .mini-nav a {
+    font-size: 18px;
+    font-weight: 900;
+    padding: 5px 11px;
+    text-decoration: none;
+    border: 3px ridge #ffff00;
+    box-shadow: 4px 4px 0 #000;
+    transform: rotate(-2deg);
+    white-space: nowrap;
+    -webkit-text-stroke: 0.6px #000;
+  }
+  .mini-nav a:nth-child(2n) { transform: rotate(3deg) translateY(4px); font-family: "SimHei"; }
+  .mini-nav a:nth-child(1) { background: #1c6b00; color: #e2ff00; }
+  .mini-nav a:nth-child(2) { background: #00ff88; color: #00b3ff; text-shadow: 1px 1px 0 #fff; }
+  .mini-nav a:nth-child(3) { background: #7a0026; color: #ff8800; }
+  .mini-nav a:nth-child(4) { background: #3ef0d0; color: #006b4f; font-size: 13px; }
+  .mini-nav a:nth-child(5) { background: #ff9a5a; color: #5b1d00; }
+  .mini-nav a:nth-child(6) { background: #c7cf00; color: #ff3300; }
+
+  .prev-btn {
+    position: absolute;
+    right: 2px; top: 13px;
+    background: linear-gradient(90deg, #7c0033, #3b0018);
+    border: 1px solid #ff0066;
+    padding: 4px 3px;
+    z-index: 5;
+  }
+  .prev-btn button {
+    background: #00ff55; color: #006622; font-size: 11px; border: 1px outset #aaffcc; cursor: pointer;
+  }
+
+  .rainbow-strip {
+    position: absolute;
+    left: 0; right: 0; top: 46px;
+    height: 52px;
+    background: linear-gradient(90deg, #00b600 0%, #00b600 26%, #00d9ff 42%, #69c8ff 58%, #d4b46a 78%, #b3502e 100%);
+    border-top: 2px solid #44ff44;
+    opacity: .95;
+    z-index: 1;
+  }
+
+  .marquee-wrap {
+    position: absolute;
+    left: 0; right: 0; top: 64px;
+    background: linear-gradient(90deg, #ffff00, #39ff14, #00ffff, #ff00ff);
+    border-top: 4px ridge #ffff00;
+    border-bottom: 4px ridge #ff0000;
+    height: 34px;
+    z-index: 6;
+    overflow: hidden;
+  }
+  marquee {
+    font-family: "SimHei", sans-serif;
+    font-size: 24px;
+    color: #ff0000;
+    line-height: 26px;
+    font-weight: 900;
+    -webkit-text-stroke: 0.8px #ffffff;
+    text-shadow: 2px 2px 0 #000000, -1px -1px 0 #ffff00;
+  }
+
+  .dark-groove {
+    position: absolute;
+    left: 14px; right: 0; top: 104px;
+    height: 14px;
+    background: repeating-linear-gradient(90deg, #263b13 0 8px, #47631e 8px 13px, #0e1f05 13px 16px);
+    border-top: 3px solid #001100;
+    border-bottom: 2px solid #66ff33;
+    z-index: 4;
+  }
+
+  /* 主容器：偏左，右边留一大片丑陋花纹 */
+  .main-shell {
+    width: 61%;
+    margin: 18px 0 80px 4px;
+    background: #2fae0c;
+    background-image:
+      radial-gradient(#1b7a00 2px, transparent 2px),
+      linear-gradient(135deg, rgba(0,255,0,.18), rgba(120,0,80,.18));
+    background-size: 14px 14px, 100% 100%;
+    border: 5px solid #b5002a;
+    border-right: 7px solid #00e5ff;
+    outline: 3px double #ff7a00;
+    box-shadow: 14px 0 0 #5c0b3b, 18px 18px 0 rgba(0,0,0,.45), inset 0 0 0 6px #61ff00;
+    padding: 26px 22px 40px 26px;
+    position: relative;
+  }
+
+  .section-title {
+    font-family: "SimHei", "KaiTi", sans-serif;
+    font-size: 56px;
+    font-style: italic;
+    font-weight: 900;
+    color: #39ff14;
+    letter-spacing: 8px;
+    transform: skewX(-16deg) rotate(-1.5deg);
+    -webkit-text-stroke: 3px #ff0080;
+    text-shadow:
+      3px 3px 0 #ffff00,
+      6px 6px 0 #ff0000,
+      10px 10px 0 #0000ff,
+      14px 14px 0 #000000,
+      0 0 24px #00ffff;
+    margin: 10px 0 30px 34px;
+    padding: 2px 18px;
+    width: fit-content;
+    background: linear-gradient(90deg, #7d162b, rgba(0,120,0,.4), transparent);
+    border-bottom: 6px double #ffff00;
+    animation: titleShake 0.25s infinite alternate;
+  }
+  @keyframes titleShake {
+    from { transform: skewX(-16deg) rotate(-1.5deg) translate(0, 0); }
+    to { transform: skewX(-12deg) rotate(-0.5deg) translate(3px, -2px); }
+  }
+  @keyframes hueWobble { 0%,100%{filter:hue-rotate(0deg)} 50%{filter:hue-rotate(35deg)} }
+
+  /* 枣红虚线条：里面塞满不对齐控件 */
+  .control-bar {
+    background: #7d162b;
+    border: 4px dotted #4dff4d;
+    outline: 2px dashed #ffcc00;
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 10px;
+    box-shadow: 5px 5px 0 #3f0010;
+  }
+  .control-bar input {
+    height: 26px; width: 110px;
+    background: #fff; color: #ff00cc; border: 2px inset #999; font-size: 12px;
+  }
+  .ugly-btn {
+    border: 4px outset #ffd28a;
+    background: linear-gradient(180deg, #ffe3b3, #ff7b00);
+    color: #d00000; font-weight: 900; font-family: "SimHei"; font-size: 28px;
+    padding: 2px 18px; cursor: pointer;
+    -webkit-text-stroke: 1px #ffff00;
+    text-shadow: 3px 3px 0 #000000;
+    box-shadow: 4px 4px 0 #00ffff;
+  }
+  .progress-fake {
+    height: 22px; width: 150px; background: #ccffe6; border: 2px inset #fff; position: relative;
+  }
+  .progress-fake::before { content: ""; position: absolute; inset: 0 45% 0 0; background: linear-gradient(90deg,#4aa3ff,#2266cc); }
+  .progress-fake.green::before { inset: 0 25% 0 0; background: #28e028; }
+  .fake-link {
+    font-size: 13px; color: #ffdd00; text-decoration: underline wavy #00ffff; background: #2b0040; padding: 2px 5px;
+  }
+
+  /* 中间大斜纹卡片 */
+  .hero-card {
+    margin-top: 24px;
+    background: repeating-linear-gradient(45deg, #9db85c 0 8px, #b2a88b 8px 16px, #7fa64c 16px 22px);
+    border: 5px solid #2bd900;
+    border-radius: 34px 8px 30px 44px;
+    outline: 4px ridge #8aff5a;
+    box-shadow: -10px 10px 0 #143800, -15px 15px 0 #7a0026, inset 0 0 0 4px #ff6a00;
+    padding: 18px 22px 26px;
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+    transform: skewX(-1.5deg);
+  }
+  .hero-left { flex: 1.15; min-width: 0; }
+  .black-label {
+    display: inline-block;
+    background: #000000;
+    color: #00ffff;
+    font-family: "SimHei", sans-serif;
+    font-size: 32px;
+    font-weight: 900;
+    padding: 8px 22px;
+    border: 4px solid #ff00ff;
+    letter-spacing: 3px;
+    -webkit-text-stroke: 1.5px #ff00ff;
+    text-shadow: 3px 3px 0 #ff0000, 6px 6px 0 #ffff00;
+    transform: translateX(-14px) rotate(-2deg);
+    box-shadow: 8px 8px 0 #ff0000;
+  }
+  .low-contrast-box {
+    margin-top: 24px;
+    background: #12b812;
+    color: #008800;
+    border: 4px ridge #ffff00;
+    padding: 20px 18px 38px;
+    font-family: "SimHei", sans-serif;
+    font-size: 24px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    line-height: 1.65;
+    -webkit-text-stroke: 1px #00ff00;
+    text-shadow: 2px 2px 0 #44ff44, -1px -1px 0 #006600;
+    box-shadow: inset 0 0 24px #00ff00, 6px 6px 0 #660066;
+  }
+  .cyan-highlight {
+    display: inline-block;
+    margin-top: 18px;
+    background: #00ffff;
+    color: #ff00cc;
+    font-family: "SimHei";
+    font-weight: 900;
+    font-size: 21px;
+    padding: 6px 16px;
+    border: 3px solid #ff0000;
+    -webkit-text-stroke: 0.8px #000000;
+    text-shadow: 2px 2px 0 #ffff00;
+    transform: rotate(-1deg);
+    box-shadow: 5px 5px 0 #0000ff;
+  }
+  .rainbow-btn-row { margin-top: 28px; display: flex; align-items: center; gap: 14px; }
+  .rainbow-btn {
+    font-family: "SimHei", sans-serif;
+    font-size: 36px;
+    font-weight: 900;
+    color: #ffff00;
+    padding: 18px 40px;
+    background: linear-gradient(90deg, #ff0000 0%, #ff00ff 30%, #00ff00 65%, #00ffff 100%);
+    border: 6px outset #ffffff;
+    border-radius: 4px 28px 4px 20px;
+    box-shadow: 10px 10px 0 #5c0b3b, 18px 18px 0 #000000;
+    transform: perspective(300px) rotateY(-14deg) rotateZ(-2deg);
+    -webkit-text-stroke: 2px #ff0000;
+    text-shadow: 3px 3px 0 #0000ff, 6px 6px 0 #000000, 0 0 16px #ffffff;
+    cursor: pointer;
+    animation: btnBounce 0.6s infinite alternate ease-in-out;
+  }
+  @keyframes btnBounce {
+    from { transform: perspective(300px) rotateY(-14deg) rotateZ(-2deg) scale(1); }
+    to { transform: perspective(300px) rotateY(8deg) rotateZ(2deg) scale(1.07); }
+  }
+  .rainbow-btn:hover { background: linear-gradient(90deg, #00d9ff, #ff0000, #00ff00); }
+  .stub-bar { width: 56px; height: 14px; background: #1b6b00; border-top: 3px solid #44bb22; }
+
+  .hero-right {
+    flex: 1;
+    background: #4b3f70;
+    padding: 8px;
+    border: 5px double #d9a400;
+    outline: 3px ridge #ff5e00;
+    box-shadow: 6px 6px 0 #1a4a00;
+  }
+  .art-frame {
+    position: relative;
+    height: 196px;
+    background: linear-gradient(180deg, #39ff14 0%, #00b300 45%, #7a8a00 100%);
+    border: 2px solid #ff0000;
+    overflow: hidden;
+  }
+  .art-frame svg { width: 100%; height: 100%; display: block; }
+
+  /* 三大栏目 */
+  .feature-banner {
+    display: inline-block;
+    margin: 40px 0 24px 16px;
+    background: linear-gradient(90deg, #b3001b, #7d162b);
+    color: #ffff00;
+    font-family: "SimHei", sans-serif;
+    font-size: 34px;
+    font-weight: 900;
+    padding: 10px 26px;
+    border: 4px ridge #00ffff;
+    outline: 2px dashed #ff00ff;
+    box-shadow: 8px 8px 0 #000000, 12px 12px 0 #00ff00;
+    letter-spacing: 2px;
+    transform: skewX(-8deg) rotate(-1deg);
+    -webkit-text-stroke: 1.5px #ff0000;
+    text-shadow: 3px 3px 0 #0000ff, 6px 6px 0 #000;
+  }
+  .cards-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    margin-left: 10px;
+  }
+  .card-a {
+    width: 25%;
+    background: linear-gradient(180deg, #ffff00, #d8b000);
+    border: 4px ridge #ff0000;
+    box-shadow: 6px 6px 0 #000000;
+    padding: 12px 14px;
+    height: 290px;
+    overflow: hidden;
+    font-size: 18px;
+    font-weight: 900;
+    font-family: "SimHei";
+    color: #0000cc;
+  }
+  .card-a h3 {
+    margin: 0 0 10px; font-family: "SimHei"; font-size: 26px; color: #ff0000;
+    -webkit-text-stroke: 1px #000; text-shadow: 3px 3px 0 #00ffff, 5px 5px 0 #000;
+    border-bottom: 4px dashed #ff00ff; letter-spacing: 2px;
+  }
+  .card-a p { line-height: 1.5; margin: 0 0 8px; text-shadow: 1px 1px 0 #ffffff; }
+
+  .card-b {
+    width: 44%;
+    margin-top: -16px;
+    margin-left: -14px;
+    position: relative;
+    z-index: 3;
+    background: linear-gradient(180deg, #b91c3c, #8c1030);
+    border: 6px solid #0077ff;
+    outline: 3px solid #00ffff;
+    box-shadow: 10px 10px 0 #001a66;
+    padding: 10px;
+    color: #ffdf6b;
+  }
+  .card-b h3 {
+    margin: 0 0 10px; font-size: 30px; font-family: "SimHei"; font-weight: 900; color: #ffff00;
+    background: #000000; padding: 5px 12px; border: 3px ridge #ff00ff;
+    -webkit-text-stroke: 1px #ff0000;
+    text-shadow: 3px 3px 0 #ff00ff, 6px 6px 0 #00ff00; letter-spacing: 2px;
+  }
+  .card-b p { font-size: 18px; font-weight: 900; font-family: "SimHei"; color: #00ffff; margin: 8px 2px; line-height: 1.4; text-shadow: 2px 2px 0 #000, -1px -1px 0 #ff00ff; }
+
+  /* 套娃滚动条 */
+  .scroll-lv1 {
+    height: 108px;
+    overflow: scroll;
+    background: #260016;
+    border: 4px inset #999999;
+    padding: 6px;
+  }
+  .scroll-lv2 {
+    height: 120px;
+    width: 94%;
+    margin-left: 12px;
+    overflow: scroll;
+    background: #123310;
+    border: 4px ridge #66ff66;
+    padding: 8px;
+    color: #99ff33;
+    font-size: 12px;
+    line-height: 1.7;
+  }
+  .scroll-lv2::-webkit-scrollbar, .scroll-lv1::-webkit-scrollbar { width: 22px; height: 22px; }
+  .scroll-lv1::-webkit-scrollbar-thumb { background: repeating-linear-gradient(45deg,#ff00ff 0 4px,#ffff00 4px 8px); border: 2px outset #fff; }
+  .scroll-lv2::-webkit-scrollbar-thumb { background: #ff6600; border: 3px double #000; }
+  .scroll-lv1::-webkit-scrollbar-track { background: #222; }
+  .scroll-lv2::-webkit-scrollbar-track { background: #004400; }
+
+  .card-c {
+    width: 31%;
+    margin-top: 24px;
+    margin-left: -4px;
+    background: #39ff14;
+    color: #ff00ff;
+    border: 5px solid #d90000;
+    box-shadow: -6px 8px 0 #5c0b3b, -10px 12px 0 #000;
+    padding: 12px;
+    font-size: 19px;
+    font-family: "SimHei";
+    font-weight: 900;
+    transform: rotate(1.8deg);
+  }
+  .card-c .title-pill {
+    background: #ff00ff; color: #00ffff; padding: 6px 10px; font-weight: 900; border: 3px solid #ffff00;
+    font-size: 23px; letter-spacing: 2px; -webkit-text-stroke: 0.8px #000; text-shadow: 2px 2px 0 #000;
+  }
+  .card-c p {
+    color: #ff00ff; line-height: 1.5; background: #ffff00; padding: 10px;
+    border: 2px dashed #0000ff; text-shadow: 1px 1px 0 #00ffff;
+  }
+
+  .blink { animation: blink 0.7s steps(2, start) infinite; }
+  @keyframes blink { to { visibility: hidden; } }
+
+  /* 页脚与右侧浮层 */
+  .footer-ugly {
+    margin: 52px 0 0 0;
+    background: repeating-linear-gradient(90deg, #ff00ff 0 18px, #00ffff 18px 36px, #ffff00 36px 54px);
+    border: 6px ridge #ffffff;
+    padding: 14px 10px;
+    font-size: 22px;
+    font-family: "SimHei";
+    color: #0000cc;
+    text-align: center;
+    font-weight: 900;
+    -webkit-text-stroke: 0.6px #ff0000;
+    text-shadow: 2px 2px 0 #ffff00, 4px 4px 0 #ffffff, 6px 6px 0 #000;
+  }
+  .counter {
+    display: inline-block; background: #000; color: #00ff00; font-family: monospace; padding: 2px 8px; font-size: 16px; border: 2px inset #888; margin: 0 4px;
+  }
+
+  .float-ad {
+    position: fixed;
+    right: 26px;
+    bottom: 90px;
+    width: 250px;
+    background: #fffbe6;
+    border: 6px ridge #ff0033;
+    box-shadow: 0 0 0 4px #00ff00, 10px 10px 0 rgba(0,0,0,.5);
+    z-index: 99;
+    font-family: "SimHei", sans-serif;
+  }
+  .float-ad .ad-head {
+    background: linear-gradient(90deg, #ff0000, #ff00cc, #6600ff);
+    color: #ffff00; padding: 5px 8px; font-size: 14px; display: flex; justify-content: space-between; align-items: center;
+  }
+  .float-ad .ad-close {
+    background: #00ff00; color: #000; border: 2px outset #fff; font-size: 11px; cursor: pointer; padding: 0 5px;
+  }
+  .float-ad .ad-body { padding: 12px 10px; font-size: 14px; color: #d00000; line-height: 1.6; }
+  .float-ad .ad-btn {
+    display: block; margin: 6px auto 12px; width: 85%; padding: 8px; font-size: 16px; font-weight: bold;
+    background: linear-gradient(90deg,#ff0,#0f0,#0ff); border: 3px outset #ff9900; color: #c00; cursor: pointer;
+  }
+
+  .right-tools {
+    position: fixed; right: 0; top: 45%; z-index: 98; display: flex; flex-direction: column; gap: 3px;
+  }
+  .right-tools button {
+    background: #b0ffb0; color: #ff0000; border: 2px outset #fff; font-size: 12px; padding: 6px 4px; writing-mode: vertical-rl; cursor: pointer;
+  }
+  .sparkle { position: fixed; pointer-events: none; z-index: 999; font-size: 18px; color: #ff00ff; text-shadow: 0 0 4px #ff0; }
+
+  /* 弹窗 */
+  .modal-mask {
+    position: fixed; inset: 0; background: rgba(0, 60, 0, .45); display: none; align-items: center; justify-content: center; z-index: 1000;
+  }
+  .modal-mask.show { display: flex; }
+  .modal-box {
+    width: 420px; background: #00cc00; border: 8px groove #ffcc00; box-shadow: 0 0 0 5px #ff0000, 20px 20px 0 #000;
+    padding: 0 0 20px;
+  }
+  .modal-title {
+    background: repeating-linear-gradient(45deg, #000080 0 10px, #800080 10px 20px); color: #00ffff; padding: 6px 10px; font-weight: bold; display: flex; justify-content: space-between;
+  }
+  .modal-title button { background: red; color: yellow; font-weight: bold; border: 2px outset #fff; cursor: pointer; }
+  .modal-body { padding: 18px 20px; font-size: 20px; font-family: "KaiTi"; color: #000066; text-align: center; }
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <div class="brand-badge"><span class="star">★</span> 极致美学官网 <span class="star">★</span></div>
+  <div class="mini-nav">
+    <a href="#sec1">官网(首页)</a>
+    <a href="#sec2">最懂你的匠心</a>
+    <a href="#sec3">走进本站&gt;&gt;</a>
+    <a href="#sec4">荣誉资质</a>
+    <a href="#about">关于我们1998</a>
+    <a href="#contact">诚聘英才</a>
+  </div>
+  <div class="prev-btn"><button onclick="goPrev()">上一页</button></div>
+  <div class="rainbow-strip"></div>
+  <div class="marquee-wrap">
+    <marquee scrollamount="8" onmouseover="this.stop()" onmouseout="this.start()">
+      ★★★ 热烈祝贺本站荣获 1998 年度“眼睛最累”设计大奖 ★★★ 本站坚决不使用任何正常的配色与排版 ★★★ 建议使用 IE4.0 于 800×600 分辨率下欣赏（不建议真的这么做） ★★★ 恭喜您发现了全网最丑的按钮位置！
+    </marquee>
+  </div>
+  <div class="dark-groove"></div>
+</div>
+
+<div class="main-shell">
+  <h1 class="section-title">国际顶级极简美学展示</h1>
+
+  <div class="control-bar">
+    <input type="text" value="请输入关键字" onfocus="this.value=''">
+    <div class="progress-fake"></div>
+    <button class="ugly-btn" onclick="randomToast('拥抱成功！虽然不知道拥抱了谁')">拥抱</button>
+    <div class="progress-fake green"></div>
+    <a class="fake-link" href="#sec2">[点击查看]</a>
+    <span style="color:#7bff00;font-size:14px;font-weight:bold;text-shadow:1px 1px 0 #000">绝不打折</span>
+    <input type="button" value="→" style="width:28px;background:#33cc33;color:#003300">
+  </div>
+
+  <div class="hero-card" id="sec1">
+    <div class="hero-left">
+      <div class="black-label">重新定义【反人类】视觉冲击力</div>
+      <div class="low-contrast-box">
+        这里有一段精心撰写的重要企业简介文字，但是我们特意把它设置成绿底深绿字，确保只有视力超群且充满耐心的尊贵客户才能勉强辨认。如果您一个字都看不清，说明您与本公司企业文化非常有缘！
+      </div>
+      <div class="cyan-highlight">【核心机密提示】采用高饱荧光绿才是最高贵的VIP高对比度方案！</div>
+      <div class="rainbow-btn-row">
+        <button class="rainbow-btn" onclick="openModal()">☆ 立即点击我 ☆</button>
+        <div class="stub-bar" title="不知道干嘛的装饰条"></div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="art-frame">
+        <svg viewBox="0 0 360 200" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#33ff33"/>
+              <stop offset="60%" stop-color="#22cc00"/>
+              <stop offset="100%" stop-color="#884400"/>
+            </linearGradient>
+          </defs>
+          <rect width="360" height="200" fill="url(#g1)"/>
+          <!-- 哭脸 -->
+          <circle cx="58" cy="52" r="30" fill="#ffd84d" stroke="#667700" stroke-width="5"/>
+          <circle cx="48" cy="44" r="4" fill="#335500"/>
+          <circle cx="70" cy="44" r="4" fill="#335500"/>
+          <path d="M40 68 Q58 50 76 68" fill="none" stroke="#335500" stroke-width="4"/>
+          <!-- 大五角星 -->
+          <polygon points="210,28 232,76 284,80 242,112 258,164 210,134 162,164 178,112 136,80 188,76"
+                   fill="#ffd766" stroke="#331a00" stroke-width="5"/>
+          <!-- 折线图 -->
+          <polyline points="0,170 60,120 100,160 145,85 200,145 260,100 320,125 360,85"
+                    fill="none" stroke="#ff6666" stroke-width="5"/>
+          <polyline points="0,185 45,140 85,175 140,110 190,168 255,122 310,145 360,112"
+                    fill="none" stroke="#66ffcc" stroke-width="3"/>
+          <text x="30" y="178" font-size="34" fill="#2b0000" transform="rotate(-16 30 178)" font-weight="bold" font-family="Arial">SAMPLE</text>
+          <text x="138" y="136" font-size="30" fill="#4a0000" transform="rotate(-16 138 136)" font-weight="bold">严禁盗图</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="feature-banner" id="sec2">★三大“完全不齐”核心特色栏目★</div>
+
+  <div class="cards-row">
+    <div class="card-a" id="sec3">
+      <h3>1、文字截断美学</h3>
+      <p>这里有一段特别重要的说明文字，告诉您为什么容器高度一定要设置成死值而且禁止换行自适应。当最后一行字被毫无征兆地裁掉一半时，那种犹抱琵琶半遮面的残缺美简直令人窒息！您永远猜不到被遮住的那半句究竟是不是中奖号码。</p>
+      <p class="blink" style="color:#d00000;font-weight:bold">【紧急通知】由于太美了导致下文已被强行截</p>
+      <p style="color:#0033cc">如果生活欺骗了你，不要悲伤，不要心急，因为本网站还会继续欺骗</p>
+    </div>
+
+    <div class="card-b" id="sec4">
+      <h3>2、套娃双滚动条黑洞</h3>
+      <p>谁敢相信在一个小小的模块里竟然同时存在内外两层可以各自独立拖动的滚动条？只要方向稍微一歪，用户就会迷失在无限循环的-scrollbar-迷宫之中！</p>
+      <div class="scroll-lv1">
+        <p style="font-size:12px;color:#ff66cc;margin:0 0 6px">第一层滚动条内容：其实这里还有第二层滚动条，惊不惊喜？意不意外？请继续往下滚动寻找人生真谛 ↓↓↓</p>
+        <div class="scroll-lv2">
+          恭喜你进入了第二层滚动空间！这里是套娃的最深处。<br><br>
+          实际上你还可以继续滚动看看，因为我们在下面塞了一大堆没有营养但又必不可少的废话文学：美学是一种态度，丑陋是一种勇气，对齐是一种妥协，留白是一种浪费。<br><br>
+          —— 来自 1998 年的网页设计师亲笔寄语
+        </div>
+        <p style="font-size:12px;color:#66ffff;margin-top:20px">第一层剩下的内容终于被你不懈努力滚出来了！感动中国！</p>
+      </div>
+    </div>
+
+    <div class="card-c">
+      <div class="title-pill">3、高饱和护眼绿撞色</div>
+      <p>把饱和度直接拉满 100%，再搭配 3px 纯红边框和 -4px 紫红投影，让用户的视网膜在 3 秒内完成一次剧烈的有氧运动。据说多看五分钟可以有效戒掉网瘾。</p>
+      <button class="ugly-btn" style="margin-top:4px;width:100%" onclick="openModal()">点我领红包</button>
+    </div>
+  </div>
+
+  <div class="footer-ugly">
+    <div>
+      ★☆ 版权所有 © 1998-2026 极致美学有限公司（山寨必究） ☆★
+      您是本站第 <span class="counter" id="counter">00861337</span> 位尊贵受害者
+    </div>
+    <div style="margin-top:6px;color:#660066;font-size:12px">
+      地址：地球村某条不愿透露姓名的街道 88 号 | 联系方式：已停机 | ICP备案号：丑ICP备000001号
+    </div>
+  </div>
+</div>
+
+<div class="right-tools">
+  <button onclick="window.scrollBy(0,-400)">往下滚</button>
+  <button onclick="window.scrollBy(0,400)">回到顶部</button>
+  <button onclick="toggleFlash()">护眼模式</button>
+</div>
+
+<div class="float-ad" id="floatAd">
+  <div class="ad-head">
+    <span>🔥 恭喜您是第 1000000 位访客！</span>
+    <button class="ad-close" onclick="closeAd(this)">关闭 ×</button>
+  </div>
+  <div class="ad-body">
+    点击领取<strong>《眼科挂号优惠券》</strong>一张！<br>机会难得，错过今天等一年！
+    <button class="ad-btn" onclick="openModal()">立即领取大奖 →</button>
+  </div>
+</div>
+
+<div class="modal-mask" id="modalMask">
+  <div class="modal-box">
+    <div class="modal-title">
+      <span>★ 系统重要提示（非病毒） ★</span>
+      <button onclick="closeModal()">X</button>
+    </div>
+    <div class="modal-body">
+      <p style="font-size:34px;margin:8px 0;color:#ff0000">恭喜你！</p>
+      <p>成功点到了一个按钮，<br>但除了这个弹窗之外什么也不会发生。</p>
+      <button class="rainbow-btn" onclick="closeModal();goDownInstead()">知道了（点此关闭并跳到页脚）</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // 访问计数器假装滚动
+  let n = 861337;
+  setInterval(() => {
+    n += Math.floor(Math.random() * 7) + 1;
+    document.getElementById('counter').innerText = String(n).padStart(8, '0');
+  }, 1500);
+
+  // 鼠标星星尾巴
+  let lastSpark = 0;
+  document.addEventListener('mousemove', (e) => {
+    const now = Date.now();
+    if (now - lastSpark < 70) return;
+    lastSpark = now;
+    const s = document.createElement('div');
+    s.className = 'sparkle';
+    s.innerText = ['✦', '★', '✧', '♥'][Math.floor(Math.random() * 4)];
+    s.style.left = (e.clientX - 6 + (Math.random()*20-10)) + 'px';
+    s.style.top = (e.clientY - 6 + (Math.random()*20-10)) + 'px';
+    document.body.appendChild(s);
+    let y = 0;
+    const t = setInterval(() => {
+      y += 3; s.style.top = (parseFloat(s.style.top) + 3) + 'px';
+      s.style.opacity = String(1 - y / 60);
+      if (y > 60) { clearInterval(t); s.remove(); }
+    }, 30);
+  });
+
+  // “关闭”按钮会逃跑一次
+  function closeAd(btn) {
+    const box = document.getElementById('floatAd');
+    const r = box.getBoundingClientRect();
+    if (r.top > 120 && !box.dataset.ran) {
+      box.dataset.ran = '1';
+      box.style.bottom = 'auto';
+      box.style.top = Math.max(20, r.top - 230) + 'px';
+      box.style.right = '290px';
+      btn.innerText = '再点试试';
+    } else {
+      box.style.display = 'none';
+    }
+  }
+
+  function openModal() { document.getElementById('modalMask').classList.add('show'); }
+  function closeModal() { document.getElementById('modalMask').classList.remove('show'); }
+  function goDownInstead() { window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' }); }
+  function goPrev() { window.scrollTo({ top: 0, behavior: 'smooth' }); alert('“上一页”已经把您送回最顶端啦！'); }
+
+  function randomToast(msg) {
+    alert('★ 恭喜 ★\n' + msg);
+  }
+
+  let flashTimer = null;
+  function toggleFlash() {
+    if (flashTimer) {
+      clearInterval(flashTimer); flashTimer = null;
+      document.body.style.filter = '';
+    } else {
+      let h = 0;
+      flashTimer = setInterval(() => {
+        h = (h + 30) % 360;
+        document.body.style.filter = `hue-rotate(${h}deg)`;
+      }, 120);
+    }
+  }
+</script>
+</body>
+</html>
