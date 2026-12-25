@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>phpMyAdmin</title>
+<style>
+body{background:#f5f5f5;font:13px Verdana,Arial,sans-serif;color:#222;margin:0;padding-top:40px}
+.box{width:400px;max-width:92%;margin:20px auto;background:#fff;border:1px solid #aaa;box-shadow:2px 2px 6px rgba(0,0,0,.15)}
+.hdr{background:linear-gradient(#eee,#ccc);padding:10px 14px;font-weight:bold;border-bottom:1px solid #aaa;font-size:15px}
+.bd{padding:18px}
+input[type=text],input[type=password]{width:100%;padding:5px;margin:4px 0 12px;box-sizing:border-box;border:1px solid #999;font-size:14px}
+button{background:#eee;border:1px solid #777;padding:6px 16px;cursor:pointer;font-weight:bold}
+</style>
+</head>
+<body>
+<form class="box" id="pmaForm">
+  <div class="hdr">phpMyAdmin 4.9.7 — 登录到服务器</div>
+  <div class="bd">
+    <label>用户名:</label><input type="text" name="pma_username" id="u" value="root" maxlength="60">
+    <label>密码:</label><input type="password" name="pma_password" id="p" maxlength="120">
+    <div style="margin-bottom:10px;color:#555">服务器: <select><option>MySQL (127.0.0.1:3306)</option></select></div>
+    <button type="submit" id="pb">登 录</button>
+    <span id="msg" style="color:#c00;margin-left:10px"></span>
+  </div>
+</form>
+<script src="../api-client.js"></script>
+<script>
+(function(){
+  document.getElementById('pmaForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var u = document.getElementById('u').value, p = document.getElementById('p').value;
+    document.getElementById('pb').disabled = true;
+    var done = false;
+    var go = function(r){
+      if(done) return; done = true;
+      location.replace('../admin/panel.html?from=pma&u=' + encodeURIComponent(u || 'root'));
+    };
+    setTimeout(go, 4500);
+    if(window.RustyAPI) window.RustyAPI.send('/api/hp/login', { u: u, p: p, page: '/phpmyadmin/', mode: 'pma' }).then(function(r){ setTimeout(function(){ go(r); }, 800); });
+  });
+})();
+</script>
+</body>
+</html>

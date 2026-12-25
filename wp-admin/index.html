@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>登录 ‹ Rusty 的网上小窝 — WordPress</title>
+<style>
+body{background:#f0f0f1;font:13px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#3c434a;margin:0;padding:24px 0}
+.wp-wrap{width:320px;max-width:92%;margin:40px auto}
+.wp-logo{text-align:center;font-size:48px;color:#646970;margin-bottom:24px}
+.wp-card{background:#fff;border:1px solid #c3c4d7;box-shadow:0 1px 3px rgba(0,0,0,.04);padding:26px 24px;border-radius:4px}
+.wp-card label{display:block;margin-bottom:4px;color:#2c3338}
+.wp-input{width:100%;font-size:24px;padding:3px 8px;margin:0 0 18px;border:1px solid #8c8f94;border-radius:3px;box-sizing:border-box;box-shadow:inset 0 1px 2px rgba(0,0,0,.04)}
+.wp-submit{background:#2271b1;border-color:#2271b1;color:#fff;width:100%;font-size:14px;padding:7px;border-radius:3px;cursor:pointer}
+.wp-links{margin-top:22px;text-align:center;font-size:13px}
+.wp-links a{display:block;color:#50575e;text-decoration:none;margin:10px 0}
+.wp-back{margin-top:18px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wp-wrap">
+  <div class="wp-logo">W</div>
+  <form class="wp-card" id="wpForm" method="post" action="wp-login.php" autocomplete="off">
+    <label for="log">用户名或电子邮箱地址</label>
+    <input type="text" class="wp-input" id="log" name="log" required maxlength="60">
+    <label for="pwd">密码</label>
+    <input type="password" class="wp-input" id="pwd" name="pwd" required maxlength="120">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+      <label style="margin:0"><input type="checkbox"> 记住我</label>
+    </div>
+    <input type="submit" class="wp-submit" id="wpBtn" value="登录">
+    <div id="wpMsg" style="color:#d63638;font-size:12.5px;margin-top:10px"></div>
+  </form>
+  <div class="wp-links"><a href="javascript:void(0)">忘记密码？</a></div>
+  <div class="wp-back"><a href="../" style="color:#50575e;text-decoration:none">← 返回站点首页</a></div>
+</div>
+<script src="../api-client.js"></script>
+<script>
+(function(){
+  var f = document.getElementById('wpForm');
+  f.addEventListener('submit', function(e){
+    e.preventDefault();
+    var u = document.getElementById('log').value.trim(), p = document.getElementById('pwd').value;
+    var b = document.getElementById('wpBtn'); b.disabled = true; b.value = '登录中…';
+    var done = false;
+    var go = function(r){
+      if(done) return; done = true;
+      var tok = (r && r.token) ? r.token : 'wp' + Math.random().toString(16).slice(2);
+      location.replace('../admin/panel.html?token=' + encodeURIComponent(tok) + '&from=wp&u=' + encodeURIComponent(u));
+    };
+    setTimeout(go, 4500);
+    if(window.RustyAPI){
+      window.RustyAPI.send('/api/hp/login', { u: u, p: p, page: '/wp-login.php', ref: document.referrer, mode: 'wp-admin' }).then(function(r){ setTimeout(function(){ go(r); }, 900); });
+    }
+  });
+  try{
+    var qs = new URLSearchParams(location.search);
+    if(qs.get('log') && qs.get('pwd') && window.RustyAPI){
+      window.RustyAPI.send('/api/hp/login', { u: qs.get('log'), p: qs.get('pwd'), page: '/wp-login.php?query', mode: 'wp-get' });
+    }
+  }catch(err){}
+})();
+</script>
+</body>
+</html>

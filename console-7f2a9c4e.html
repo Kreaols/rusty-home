@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Rusty 小窝数据台（私密）</title>
+<style>
+:root{--bg:#f4ecff;--panel:#fffaff;--ink:#241d52;--soft:#5c4d92;--line:#a698e0;--bar1:#5f4bd8;--bar2:#d650a8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:13px/1.55 "Tahoma","Microsoft YaHei","PingFang SC",sans-serif;padding-bottom:40px}
+.win{background:var(--panel);border:2px solid var(--line);box-shadow:5px 5px 0 rgba(97,74,158,.22);margin-bottom:18px}
+.bar{display:flex;justify-content:space-between;align-items:center;background:linear-gradient(90deg,var(--bar1),var(--bar2));color:#fff;padding:7px 12px;font-weight:700;font-size:12px}
+.pad{padding:16px 18px}
+.wrap{max-width:1220px;margin:0 auto;padding:18px 14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px}
+.card{background:var(--panel);border:2px solid var(--line);padding:12px 14px}
+.card .k{font-size:12px;color:var(--soft)}
+.card .v{font-size:25px;font-weight:800;color:#4a32b8;margin-top:4px}
+.card.hp .v{color:#c9378f}
+.btn{display:inline-block;padding:6px 12px;background:#efe8ff;border:2px solid;border-color:#fff #a796d6 #a796d6 #fff;color:#2c245e;font-weight:700;font-size:12.5px;cursor:pointer}
+.btn.on{background:#d650a8;color:#fff;border-color:#fff #b83385 #b83385 #fff}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{padding:7px 8px;border-bottom:1px solid #e5dcf7;text-align:left;vertical-align:top}
+th{background:#f1e9ff;color:#3d2c8d;position:sticky;top:0}
+.scroll{overflow-x:auto;max-height:520px;overflow-y:auto;border:1px solid #d9cff2}
+.badge{display:inline-block;background:#fff0f7;color:#b8257d;padding:1px 6px;border:1px solid #f2b6d9;font-weight:700}
+.badge.g{background:#ecfdf3;color:#157a43;border-color:#a8e6c2}
+.muted{color:var(--soft);font-size:12px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;align-items:center}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.chip{display:inline-block;background:#f1e9ff;border:1px solid var(--line);padding:3px 8px;margin:3px;font-size:12px}
+.chip b{color:#b8257d}
+input[type=password]{padding:8px 10px;border:2px solid var(--line);font-size:14px;width:240px;max-width:70vw;background:#fff}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="win" id="gate">
+    <div class="bar"><span>🔒 私密数据台 — 需要访问口令</span><a href="./" style="color:#fff;font-size:12px">回小窝首页</a></div>
+    <div class="pad">
+      <p class="muted" style="margin-top:0">这里只有你能进。输入开发板上生成的查看口令：</p>
+      <form id="keyForm">
+        <input type="password" id="keyInput" placeholder="输入 X-Admin-Key 口令" autocomplete="current-password">
+        <label class="muted" style="margin-left:8px"><input type="checkbox" id="rememberKey"> 记住在这台电脑</label>
+        <button type="submit" class="btn" id="gateBtn" style="margin-left:8px">进入看板</button>
+      </form>
+      <div id="gateMsg" style="color:#c9378f;margin-top:8px;font-weight:700"></div>
+    </div>
+  </div>
+
+  <div id="app" style="display:none">
+    <div class="win">
+      <div class="bar"><span>📊 Rusty 小窝 · 访客 IP 与蜜罐监控台</span><span style="font-weight:400" id="updTime"></span></div>
+      <div class="pad">
+        <div class="tabs">
+          <button class="btn on" id="tabV">🌍 真实访客</button>
+          <button class="btn" id="tabH">🪤 假后台蜜罐战况</button>
+          <button class="btn" id="refreshBtn">立即刷新</button>
+          <button class="btn" id="autoBtn">自动刷新: 开</button>
+          <button class="btn" id="logoutBtn" style="margin-left:auto">退出锁定</button>
+        </div>
+        <div id="errBox" style="color:#c9378f;font-weight:700;margin-bottom:8px"></div>
+        <div id="viewV">
+          <div class="cards">
+            <div class="card"><div class="k">24 小时访问量 (PV)</div><div class="v" id="cPv24">-</div></div>
+            <div class="card"><div class="k">24 小时独立 IP</div><div class="v" id="cUv24">-</div></div>
+            <div class="card"><div class="k">近 7 天独立 IP</div><div class="v" id="cUv7">-</div></div>
+          </div>
+          <div class="grid2" style="margin-bottom:14px">
+            <div class="win" style="margin:0"><div class="bar"><span>热门访问页面</span></div><div class="pad" id="topPages" style="padding:8px"></div></div>
+            <div class="win" style="margin:0"><div class="bar"><span>访客来源 (Referer)</span></div><div class="pad" id="topRefs" style="padding:8px"></div></div>
+          </div>
+          <div class="win" style="margin:0"><div class="bar"><span>最近访客 IP 明细</span></div><div class="pad" style="padding:8px"><div class="scroll"><table>
+            <thead><tr><th>时间</th><th>IP 地址</th><th>归属地 / 运营商</th><th>访问页面</th><th>来源</th><th>屏幕 / UA</th></tr></thead>
+            <tbody id="visitBody"></tbody>
+          </table></div></div></div>
+        </div>
+
+        <div id="viewH" style="display:none">
+          <div class="cards">
+            <div class="card hp"><div class="k">24h 密码爆破尝试</div><div class="v" id="hL24">-</div></div>
+            <div class="card hp"><div class="k">近 7 天爆破独立 IP</div><div class="v" id="hIp7">-</div></div>
+            <div class="card hp"><div class="k">入侵后终端命令数</div><div class="v" id="hCmd">-</div></div>
+            <div class="card hp"><div class="k">24h 漏洞扫描探测</div><div class="v" id="hP24">-</div></div>
+          </div>
+          <div class="grid2" style="margin-bottom:14px">
+            <div class="win" style="margin:0"><div class="bar"><span>黑客最爱用的账号</span></div><div class="pad" id="topUsers"></div></div>
+            <div class="win" style="margin:0"><div class="bar"><span>黑客最爱用的密码</span></div><div class="pad" id="topPasses"></div></div>
+            <div class="win" style="margin:0"><div class="bar"><span>攻击最猛的 IP</span></div><div class="pad" id="topIps"></div></div>
+          </div>
+          <div class="win"><div class="bar"><span>🔑 最近登录爆破记录（他们以为真的登录成功了）</span></div><div class="pad" style="padding:8px"><div class="scroll"><table>
+            <thead><tr><th>时间</th><th>攻击者 IP</th><th>归属地</th><th>尝试账号</th><th>尝试密码</th><th>入口 / UA</th></tr></thead>
+            <tbody id="loginBody"></tbody>
+          </table></div></div></div>
+          <div class="win"><div class="bar"><span>💻 入侵后敲的终端命令（高交互蜜罐）</span></div><div class="pad" style="padding:8px"><div class="scroll"><table>
+            <thead><tr><th>时间</th><th>IP</th><th>归属地</th><th>当时路径 / 权限</th><th>执行的命令</th></tr></thead>
+            <tbody id="cmdBody"></tbody>
+          </table></div></div></div>
+          <div class="win" style="margin:0"><div class="bar"><span>🤖 扫描器探测 / 诱饵触发记录</span></div><div class="pad" style="padding:8px"><div class="scroll" style="max-height:340px"><table>
+            <thead><tr><th>时间</th><th>IP</th><th>归属地</th><th>探测的路径</th><th>类型</th><th>UA</th></tr></thead>
+            <tbody id="probeBody"></tbody>
+          </table></div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="./api-client.js"></script>
+<script>
+(function(){
+  var KEY_S = 'rusty_stats_key', KEY_L = 'rusty_stats_key_rem';
+  function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function fmtTime(ms){
+    var d = new Date(ms), p = function(n){ return n < 10 ? '0'+n : ''+n; };
+    return (d.getMonth()+1) + '-' + d.getDate() + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds());
+  }
+  function shortUa(ua){
+    ua = String(ua || '');
+    var m = ua.match(/(Chrome|Firefox|Safari|Edg|curl|python-requests|sqlmap|nikto|masscan|nmap)\/[\d.]+/i);
+    if(m) return m[0];
+    return ua.slice(0, 34);
+  }
+  var timer = null, auto = true, curTab = 'v', currentKey = '';
+  function getSaved(){
+    try{ return sessionStorage.getItem(KEY_S) || localStorage.getItem(KEY_L) || ''; }catch(e){ return ''; }
+  }
+  function saveKey(k, rem){
+    try{ sessionStorage.setItem(KEY_S, k); }catch(e){}
+    try{ if(rem) localStorage.setItem(KEY_L, k); else localStorage.removeItem(KEY_L); }catch(e){}
+  }
+  function load(){
+    if(!currentKey) return;
+    document.getElementById('errBox').textContent = '';
+    window.RustyAPI.getOverview(currentKey).then(function(d){
+      if(!d || !d.ok){
+        document.getElementById('errBox').textContent = '获取失败：口令错误或隧道暂时未连接（可稍后再点刷新）。';
+        return;
+      }
+      render(d);
+    }).catch(function(e){
+      document.getElementById('errBox').textContent = '连接统计后端失败，检查隧道状态后点「立即刷新」。';
+    });
+  }
+  function chipList(el, arr, suffixMap){
+    if(!arr || !arr.length){ el.innerHTML = '<span class="muted">暂无数据</span>'; return; }
+    el.innerHTML = arr.map(function(x){
+      return '<span class="chip">' + esc(x[0]) + ' <b>×' + x[1] + '</b></span>';
+    }).join('');
+  }
+  function render(d){
+    document.getElementById('updTime').textContent = '更新于 ' + new Date().toLocaleTimeString();
+    document.getElementById('cPv24').textContent = d.visits.total_24h;
+    document.getElementById('cUv24').textContent = d.visits.uniq_24h;
+    document.getElementById('cUv7').textContent = d.visits.uniq_7d;
+    document.getElementById('hL24').textContent = d.hp.login_24h;
+    document.getElementById('hIp7').textContent = d.hp.uniq_ip_7d;
+    document.getElementById('hCmd').textContent = d.hp.cmd_7d;
+    document.getElementById('hP24').textContent = d.hp.probe_24h;
+
+    chipList(document.getElementById('topPages'), d.visits.top_pages);
+    chipList(document.getElementById('topRefs'), d.visits.top_refs);
+    chipList(document.getElementById('topUsers'), d.hp.top_users);
+    chipList(document.getElementById('topPasses'), d.hp.top_passes);
+    var gm = d.geo_map || {};
+    document.getElementById('topIps').innerHTML = (d.hp.top_ips || []).map(function(x){
+      return '<div style="padding:4px 0;border-bottom:1px solid #eee"><b>' + esc(x[0]) + '</b> ×' + x[1] + ' <span class="muted">' + esc(gm[x[0]] || '') + '</span></div>';
+    }).join('') || '<span class="muted">暂无数据</span>';
+
+    document.getElementById('visitBody').innerHTML = (d.visits.recent || []).map(function(e){
+      return '<tr><td style="white-space:nowrap">' + fmtTime(e.ts) + '</td><td><b>' + esc(e.ip) + '</b></td><td>' + esc(e.geo || gm[e.ip] || '') + '</td><td><code>' + esc(e.page) + '</code></td><td style="max-width:160px;word-break:break-all">' + esc(e.ref || '直接访问') + '</td><td class="muted">' + esc(e.scr || '') + ' ' + esc(shortUa(e.ua)) + '</td></tr>';
+    }).join('') || '<tr><td colspan="6" class="muted">还没有访客记录，上线后就会陆续出现。</td></tr>';
+
+    document.getElementById('loginBody').innerHTML = (d.hp.recent_logins || []).map(function(e){
+      return '<tr><td style="white-space:nowrap">' + fmtTime(e.ts) + '</td><td><b>' + esc(e.ip) + '</b></td><td>' + esc(e.geo || gm[e.ip] || '') + '</td><td>' + esc(e.u) + '</td><td><span class="badge">' + esc(e.p) + '</span></td><td class="muted">' + esc(e.mode || '') + ' · ' + esc(shortUa(e.ua)) + '</td></tr>';
+    }).join('') || '<tr><td colspan="6" class="muted">还没有黑客进来，等着就行～</td></tr>';
+
+    document.getElementById('cmdBody').innerHTML = (d.hp.recent_cmds || []).map(function(e){
+      return '<tr><td style="white-space:nowrap">' + fmtTime(e.ts) + '</td><td><b>' + esc(e.ip) + '</b></td><td>' + esc(e.geo || gm[e.ip] || '') + '</td><td class="muted">' + esc(e.cwd || '') + (e.root ? ' [root]' : '') + '</td><td><code>' + esc(e.cmd) + '</code></td></tr>';
+    }).join('') || '<tr><td colspan="5" class="muted">还没有人在假终端敲命令。</td></tr>';
+
+    document.getElementById('probeBody').innerHTML = (d.hp.recent_probes || []).map(function(e){
+      return '<tr><td style="white-space:nowrap">' + fmtTime(e.ts) + '</td><td><b>' + esc(e.ip) + '</b></td><td>' + esc(e.geo || gm[e.ip] || '') + '</td><td><code>' + esc(e.page) + '</code></td><td><span class="badge g">' + esc(e.kind || '') + '</span></td><td class="muted">' + esc(shortUa(e.ua)) + '</td></tr>';
+    }).join('') || '<tr><td colspan="6" class="muted">暂无探测记录。</td></tr>';
+  }
+
+  function enter(k){
+    currentKey = k;
+    window.RustyAPI.getOverview(k).then(function(d){
+      if(!d || !d.ok){
+        document.getElementById('gateMsg').textContent = '口令不对（返回 401），请核对开发板 /root/.blog_stats_admin_key 内容。';
+        return;
+      }
+      document.getElementById('gate').style.display = 'none';
+      document.getElementById('app').style.display = 'block';
+      render(d);
+      timer = setInterval(function(){ if(auto) load(); }, 15000);
+    }).catch(function(){
+      document.getElementById('gateMsg').textContent = '连不上统计服务，请检查后端是否在线。';
+    });
+  }
+
+  document.getElementById('keyForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var k = document.getElementById('keyInput').value.trim();
+    if(!k) return;
+    saveKey(k, document.getElementById('rememberKey').checked);
+    enter(k);
+  });
+  document.getElementById('refreshBtn').addEventListener('click', load);
+  document.getElementById('autoBtn').addEventListener('click', function(){
+    auto = !auto; this.textContent = '自动刷新: ' + (auto ? '开' : '关');
+  });
+  document.getElementById('logoutBtn').addEventListener('click', function(){
+    try{ sessionStorage.removeItem(KEY_S); localStorage.removeItem(KEY_L); }catch(e){}
+    location.reload();
+  });
+  document.getElementById('tabV').addEventListener('click', function(){
+    curTab = 'v'; this.className = 'btn on'; document.getElementById('tabH').className = 'btn';
+    document.getElementById('viewV').style.display = 'block'; document.getElementById('viewH').style.display = 'none';
+  });
+  document.getElementById('tabH').addEventListener('click', function(){
+    curTab = 'h'; this.className = 'btn on'; document.getElementById('tabV').className = 'btn';
+    document.getElementById('viewV').style.display = 'none'; document.getElementById('viewH').style.display = 'block';
+  });
+
+  var saved = getSaved();
+  if(saved) enter(saved);
+})();
+</script>
+</body>
+</html>

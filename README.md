@@ -9,3 +9,11 @@
 - 小窝游戏厅（含网页版 Minecraft、宇宙回形针中文版、HexGL）：https://missrusty.com/games.html
 - 网页版 MC（我的世界 1.12 网页版）：https://missrusty.com/mc.html
 - RSS 订阅：https://missrusty.com/rss.xml
+
+## 开源组件致谢
+- 网页赛博桌宠引擎：[welltilln/desksprite](https://github.com/welltilln/desksprite)（MIT License，见 `vendor/desksprite/LICENSE`；紫色像素皮肤为 Rusty 定制绘制）。
+- 网页版 Minecraft：EaglercraftX 客户端内核（与 Mojang/微软无官方关联）。
+- HexGL：Benjamin Kuperman（BKcore）；宇宙回形针中文版：GitHub 开源汉化。
+
+## 运行与隐私说明
+- 页面加载会向站长自建的 Orange Pi 统计后端（`endpoint.json` 动态指向）上报访问路径、来源与浏览器 UA 以统计访客 IP，蜜罐目录用于安全研究。

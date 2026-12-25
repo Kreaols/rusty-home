@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>RustyCMS 控制台 - 概览</title>
+<link rel="stylesheet" href="../admin-hp.css">
+</head>
+<body>
+<div class="hp-topbar">
+  <div class="hp-brand">⬡ RustyCMS <span>管理控制台 v2.4.1</span></div>
+  <div class="hp-status"><span id="curUserLabel">administrator</span> (超级管理员) · <a href="./" style="color:#60a5fa;text-decoration:none">退出</a></div>
+</div>
+<div class="hp-layout">
+  <div class="hp-side">
+    <div class="hp-side-item active" data-tab="dash">📊 <span>仪表盘</span></div>
+    <div class="hp-side-item" data-tab="term">💻 <span>SSH 终端</span></div>
+    <div class="hp-side-item" data-tab="files">📁 <span>网站文件</span></div>
+    <div class="hp-side-item" data-tab="db">🗄️ <span>数据库</span></div>
+    <div class="hp-side-item" data-tab="conf">⚙️ <span>安全设置</span></div>
+  </div>
+  <div class="hp-main">
+    <section id="tab-dash">
+      <div class="hp-metrics">
+        <div class="hp-metric"><div class="k">今日 PV / UV</div><div class="v">14,209 / 5,312</div></div>
+        <div class="hp-metric"><div class="k">CPU 使用率</div><div class="v" id="cpuVal">11.4%</div></div>
+        <div class="hp-metric"><div class="k">内存占用</div><div class="v">1.42 / 4.00 GB</div></div>
+        <div class="hp-metric"><div class="k">磁盘剩余</div><div class="v green">29.1 GB 可用</div></div>
+      </div>
+      <div class="hp-box">
+        <div class="hp-box-h"><span>🖥 在线服务器终端 (srv-web03 · 已自动连接)</span><span class="hp-tag" id="permTag">权限: www-data</span></div>
+        <div class="hp-box-b">
+          <div class="hp-term" id="termBox">
+            <div class="hp-term-out" id="termOut">Welcome to Ubuntu 20.04.6 LTS (GNU/Linux 5.15.0-91-generic x86_64)
+
+ * Documentation:  https://help.ubuntu.com
+ * Management:     https://landscape.canonical.com
+
+Last login: Fri Dec 25 23:31:12 2026 from 45.133.208.19
+Type "help" to get started. Shell access granted.
+</div>
+            <div class="hp-term-line"><span class="hp-prompt" id="promptLabel">www-data@srv-web03:/var/www/html$</span><input class="hp-cmd-input" id="cmdInput" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="输入命令回车执行..."></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-files" style="display:none">
+      <div class="hp-box">
+        <div class="hp-box-h"><span>📁 /var/www/html — 网站根目录</span><span class="hp-tag">可读写</span></div>
+        <div class="hp-box-b">
+          <table class="hp-table">
+            <thead><tr><th>文件名</th><th>大小</th><th>修改时间</th><th>操作</th></tr></thead>
+            <tbody>
+              <tr><td>wp-config.php</td><td>3.1 KB</td><td>2026-11-02 14:20</td><td><button class="hp-tab-btn" onclick="viewFile('wp-config.php')">查看源码</button></td></tr>
+              <tr><td>.env</td><td>0.4 KB</td><td>2026-11-02 14:19</td><td><button class="hp-tab-btn" onclick="viewFile('.env')">查看源码</button></td></tr>
+              <tr><td>config.php</td><td>2.4 KB</td><td>2026-11-02 14:18</td><td><button class="hp-tab-btn" onclick="viewFile('config.php')">查看源码</button></td></tr>
+              <tr><td>index.php</td><td>1.2 KB</td><td>2026-12-01 09:05</td><td><button class="hp-tab-btn" onclick="viewFile('index.php')">查看源码</button></td></tr>
+              <tr><td>backup_2026-12.sql.gz</td><td>14.2 MB</td><td>2026-12-20 03:00</td><td><button class="hp-tab-btn" onclick="fakeDownload()">下载备份</button></td></tr>
+            </tbody>
+          </table>
+          <pre class="hp-viewer" id="fileViewer" style="margin-top:14px">点击上方「查看源码」查看文件内容...</pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-db" style="display:none">
+      <div class="hp-box">
+        <div class="hp-box-h"><span>🗄️ MySQL 数据库：rusty_cms · 表 wp_users</span><button class="hp-tab-btn" onclick="fakeDownload(true)">导出全库 SQL</button></div>
+        <div class="hp-box-b">
+          <table class="hp-table">
+            <thead><tr><th>ID</th><th>user_login</th><th>user_pass (MD5)</th><th>user_email</th><th>role</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>admin</td><td><code>21232f297a57a5a743894a0e4a801fc3</code></td><td>admin@missrusty.com</td><td>administrator</td></tr>
+              <tr><td>2</td><td>editor_lin</td><td><code>e10adc3949ba59abbe56e057f20f883e</code></td><td>lin@missrusty.com</td><td>editor</td></tr>
+              <tr><td>3</td><td>rusty_ops</td><td><code>25d55ad283aa400af464c76d713c07ad</code></td><td>ops@missrusty.com</td><td>administrator</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-conf" style="display:none">
+      <div class="hp-box">
+        <div class="hp-box-h"><span>⚙️ 管理员安全设置</span></div>
+        <div class="hp-box-b" style="max-width:420px">
+          <p style="color:#9fb1cc;font-size:13px">修改超级管理员登录密码（立即生效，重启不丢失）：</p>
+          <form id="pwChangeForm" style="display:flex;gap:8px">
+            <input type="password" id="newPw" placeholder="输入新密码" style="flex:1;padding:9px 10px;background:#0d1624;border:1px solid #2b3e5e;color:#fff;border-radius:5px">
+            <button type="submit" class="hp-tab-btn" style="background:#2563eb;color:#fff">保存密码</button>
+          </form>
+          <div id="pwMsg" style="color:#4ade80;font-size:12.5px;margin-top:8px"></div>
+        </div>
+      </div>
+      <div class="hp-box">
+        <div class="hp-box-h"><span>🔧 系统维护</span></div>
+        <div class="hp-box-b">
+          <button class="hp-tab-btn" onclick="rebootFake(this)">重启 Web 服务器</button>
+          <button class="hp-tab-btn" onclick="rebootFake(this)">清理缓存并重启 PHP-FPM</button>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+<script src="../api-client.js"></script>
+<script>
+(function(){
+  var qs = new URLSearchParams(location.search);
+  var u = qs.get('u') || 'admin';
+  document.getElementById('curUserLabel').textContent = u;
+
+  if(window.RustyAPI){
+    window.RustyAPI.send('/api/hp/probe', { p: location.pathname, r: document.referrer, k: 'panel-view', kind_note: qs.get('from') || 'cms' });
+  }
+
+  // Tab 切换
+  var items = document.querySelectorAll('.hp-side-item');
+  items.forEach(function(it){
+    it.addEventListener('click', function(){
+      items.forEach(function(x){ x.classList.remove('active'); });
+      it.classList.add('active');
+      var t = it.getAttribute('data-tab');
+      ['dash','files','db','conf'].forEach(function(name){
+        var el = document.getElementById('tab-' + name);
+        if(el) el.style.display = (name === t || (name === 'dash' && t === 'term')) ? 'block' : 'none';
+      });
+      if(t === 'term'){ document.getElementById('cmdInput').focus(); }
+    });
+  });
+
+  // 假终端
+  var out = document.getElementById('termOut'), inp = document.getElementById('cmdInput'), box = document.getElementById('termBox'), promptEl = document.getElementById('promptLabel');
+  var cwd = '/var/www/html', isRoot = false, hist = [], hIdx = -1, busy = false;
+  var FAKE_PW_FILES = {
+    'wp-config.php': "<?php\ndefine('DB_NAME', 'rusty_cms');\ndefine('DB_USER', 'root');\ndefine('DB_PASSWORD', 'Rst!Db_2026#Mq9');\ndefine('DB_HOST', 'localhost');\n$table_prefix = 'wp_';\nrequire_once(ABSPATH . 'wp-settings.php');",
+    '.env': "APP_ENV=production\nDB_HOST=127.0.0.1\nDB_DATABASE=rusty_cms\nDB_USERNAME=root\nDB_PASSWORD=Rst!Db_2026#Mq9\nADMIN_PASS=Rusty@2026Admin",
+    'config.php': "<?php\n$db_host='127.0.0.1'; $db_user='root'; $db_pass='Rst!Db_2026#Mq9';\n$admin_token='sk_live_9f8e7d6c5b4a3210';\n?>",
+    'index.php': "<?php\nrequire_once('./wp-config.php');\n// RustyCMS bootstrap\nheader('X-Powered-By: RustyCMS/2.4.1');\necho render_template('home');"
+  };
+  function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  function appendHtml(h){
+    out.innerHTML += h;
+    var lines = out.innerHTML.split('\n');
+    if(lines.length > 900){ out.innerHTML = lines.slice(-600).join('\n'); }
+    box.scrollTop = box.scrollHeight;
+  }
+  function promptStr(){
+    var home = isRoot ? '/root' : '/var/www/html';
+    var short = cwd === home ? '~' : (cwd.indexOf(home + '/') === 0 ? '~' + cwd.slice(home.length) : cwd);
+    return (isRoot ? 'root' : 'www-data') + '@srv-web03:' + short + (isRoot ? '#' : '$');
+  }
+  window.viewFile = function(name){
+    document.getElementById('fileViewer').textContent = FAKE_PW_FILES[name] || '// empty file';
+    if(window.RustyAPI) window.RustyAPI.send('/api/hp/probe', { p: '/admin/file/' + name, k: 'file-view' });
+  };
+  window.fakeDownload = function(isDb){
+    if(window.RustyAPI) window.RustyAPI.send('/api/hp/probe', { p: '/admin/' + (isDb ? 'db-export' : 'file-download'), k: 'exfil' });
+    var content = isDb ?
+      "-- MySQL dump 10.13\nCREATE DATABASE rusty_cms;\nUSE rusty_cms;\nINSERT INTO wp_users VALUES (1,'admin','21232f297a57a5a743894a0e4a801fc3');\nINSERT INTO wp_users VALUES (3,'rusty_ops','25d55ad283aa400af464c76d713c07ad');\n" :
+      "FAKE_BACKUP_ARCHIVE_PLACEHOLDER_2026";
+    var blob = new Blob([content], {type:'text/plain'});
+    var a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+    a.download = isDb ? 'rusty_cms_backup.sql' : 'backup_2026-12.sql';
+    document.body.appendChild(a); a.click(); a.remove();
+  };
+  window.rebootFake = function(btn){
+    btn.textContent = '执行中... 45%';
+    if(window.RustyAPI) window.RustyAPI.send('/api/hp/probe', { p: '/admin/reboot', k: 'reboot-click' });
+    setTimeout(function(){ btn.textContent = '已完成 (OK)'; }, 1200);
+  };
+  var pwForm = document.getElementById('pwChangeForm');
+  pwForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var nv = document.getElementById('newPw').value;
+    if(!nv) return;
+    document.getElementById('pwMsg').textContent = '密码已保存并同步至主节点。';
+    document.getElementById('newPw').value = '';
+    if(window.RustyAPI) window.RustyAPI.send('/api/hp/login', { u: '[password-reset] ' + u, p: nv, page: '/admin/panel.html#settings', mode: 'pw-change' });
+  });
+
+  inp.addEventListener('keydown', function(e){
+    if(e.key === 'ArrowUp'){
+      e.preventDefault();
+      if(hist.length){ hIdx = hIdx < 0 ? hist.length - 1 : Math.max(0, hIdx - 1); inp.value = hist[hIdx]; }
+    } else if(e.key === 'ArrowDown'){
+      e.preventDefault();
+      if(hIdx >= 0){ hIdx = hIdx + 1; if(hIdx >= hist.length){ hIdx = -1; inp.value = ''; } else inp.value = hist[hIdx]; }
+    } else if(e.key === 'l' && e.ctrlKey){
+      e.preventDefault(); out.innerHTML = '';
+    } else if(e.key === 'Enter'){
+      e.preventDefault();
+      if(busy) return;
+      var cmd = inp.value; inp.value = '';
+      if(cmd.trim()){ hist.push(cmd); if(hist.length > 100) hist.shift(); }
+      hIdx = -1;
+      appendHtml('<div><span class="hp-prompt">' + esc(promptStr()) + '</span> ' + esc(cmd) + '</div>');
+      if(cmd.trim() === 'help'){
+        appendHtml('<div class="hp-term-out">可用命令: ls, cd, pwd, whoami, id, cat, find, ps, netstat, ss, ifconfig, ip, free, df, uptime, w, last, history, crontab, sudo, su, clear, mysql, echo</div>');
+        return;
+      }
+      busy = true;
+      var sent = false;
+      var showOffline = function(){
+        if(sent) return; sent = true; busy = false;
+        appendHtml('<div class="hp-term-out">bash: 网络连接超时，请稍后重试。</div>');
+      };
+      var t = setTimeout(showOffline, 6000);
+      if(window.RustyAPI){
+        window.RustyAPI.send('/api/hp/cmd', { cmd: cmd, cwd: cwd, root: isRoot }).then(function(r){
+          clearTimeout(t);
+          if(sent) return; sent = true; busy = false;
+          if(!r){ showOffline(); return; }
+          if(r.clear){ out.innerHTML = ''; }
+          else if(r.out){ appendHtml('<div class="hp-term-out">' + esc(r.out) + '\n</div>'); }
+          if(typeof r.cwd === 'string') cwd = r.cwd;
+          if(typeof r.root === 'boolean') isRoot = r.root;
+          promptEl.textContent = r.prompt || promptStr();
+          document.getElementById('permTag').textContent = '权限: ' + (isRoot ? 'root' : 'www-data');
+        });
+      } else { clearTimeout(t); showOffline(); }
+    }
+  });
+  document.addEventListener('click', function(e){
+    if(e.target.tagName !== 'BUTTON') inp.focus({ preventScroll: true });
+  });
+})();
+</script>
+</body>
+</html>

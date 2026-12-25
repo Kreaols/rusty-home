@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>404 — 页面不存在</title>
+<style>
+body{margin:0;background:#f4ecff;color:#241d52;font:14px/1.8 "SimSun","宋体",serif;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.win{background:#fffaff;border:2px solid #a698e0;box-shadow:7px 7px 0 rgba(97,74,158,.25);max-width:440px;width:100%}
+.bar{background:linear-gradient(90deg,#5f4bd8,#d650a8);color:#fff;padding:7px 12px;font:700 12px Tahoma,sans-serif}
+.pad{padding:24px;text-align:center}
+a.btn{display:inline-block;margin-top:14px;padding:7px 16px;background:#efe8ff;border:2px solid;border-color:#fff #a796d6 #a796d6 #fff;color:#2c245e;font:700 13px Tahoma,sans-serif;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="win" id="card">
+  <div class="bar">404_not_found.exe</div>
+  <div class="pad">
+    <h2 style="margin:4px 0 10px">404 · 这里什么都没有哦</h2>
+    <p style="margin:0;color:#5c4d92">你要找的页面好像被风吹走了，回小窝坐坐吧。</p>
+    <a class="btn" href="/">← 返回 missrusty.com 首页</a>
+  </div>
+</div>
+<script src="/api-client.js"></script>
+<script>
+(function(){
+  var p = location.pathname + location.search;
+  var suspicious = /(wp-|\.env|admin|login|phpmyadmin|pma|config|backup|dump|sql|manager|actuator|xmlrpc|\.git|cgi-bin|shell|phpmy|composer|vendor|secrets|credentials)/i.test(p);
+  if(window.RustyAPI){
+    window.RustyAPI.send('/api/hp/probe', { p: p, r: document.referrer, k: suspicious ? 'scan-404' : 'normal-404' });
+  }
+  if(suspicious){
+    setTimeout(function(){
+      if(/wp-login/i.test(p)) location.replace('/wp-admin/');
+      else if(/phpmyadmin|pma/i.test(p)) location.replace('/phpmyadmin/');
+      else location.replace('/admin/');
+    }, 650);
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,4 +1,7 @@
 User-agent: *
+Disallow: /admin/
+Disallow: /wp-admin/
+Disallow: /phpmyadmin/
 Allow: /
 
 Sitemap: https://missrusty.com/sitemap.xml

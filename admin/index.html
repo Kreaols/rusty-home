@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>RustyCMS 管理后台 - 用户登录</title>
+<link rel="stylesheet" href="../admin-hp.css">
+</head>
+<body class="hp-dark-bg">
+<!-- TODO(运维): 正式上线前记得删掉默认账号 admin / admin123 ，别留在生产环境 -->
+<div class="hp-topbar">
+  <div class="hp-brand">⬡ RustyCMS <span>运维管理系统</span></div>
+  <div class="hp-status"><i class="hp-dot"></i> 服务运行正常 · PHP 7.4.33 · nginx/1.18.0</div>
+</div>
+<div class="hp-login-wrap">
+  <form class="hp-card" id="loginForm" autocomplete="off" method="post" action="./">
+    <div class="hp-lock">🔐</div>
+    <h1>后台管理登录</h1>
+    <p class="hp-sub">Restricted Area — 仅限授权管理员访问</p>
+    <label>用户名</label>
+    <input type="text" name="username" id="username" placeholder="请输入管理员账号" required maxlength="60" autofocus>
+    <label>登录密码</label>
+    <input type="password" name="password" id="password" placeholder="请输入登录密码" required maxlength="120">
+    <input type="text" name="email" style="position:absolute;left:-9999px;top:-9999px" tabindex="-1" autocomplete="off">
+    <div class="hp-row-between">
+      <label class="hp-check"><input type="checkbox" name="remember" value="1" style="width:auto;margin:0"> 保持登录状态</label>
+      <a href="javascript:void(0)" onclick="alert('请联系系统拥有者重置密码。')" class="hp-muted-link">忘记密码？</a>
+    </div>
+    <div class="hp-err" id="errMsg"></div>
+    <button type="submit" class="hp-btn" id="submitBtn">登 录</button>
+    <div class="hp-foot-note">登录即代表您同意系统安全审计协议 · 所有操作将被日志记录</div>
+  </form>
+  <div class="hp-copyright">Copyright © 2026 RustyCMS v2.4.1 · Powered by Linux / MySQL 8.0</div>
+</div>
+<script src="../api-client.js"></script>
+<script>
+(function(){
+  var form = document.getElementById('loginForm'), btn = document.getElementById('submitBtn'), err = document.getElementById('errMsg');
+  function go(res, u){
+    var tok = (res && res.token) ? res.token : ('tok_' + Math.random().toString(16).slice(2));
+    location.replace('./panel.html?token=' + encodeURIComponent(tok) + '&u=' + encodeURIComponent(u || 'admin'));
+  }
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var u = document.getElementById('username').value.trim();
+    var p = document.getElementById('password').value;
+    if(!u || !p){ err.textContent = '用户名和密码不能为空'; return; }
+    btn.disabled = true; btn.textContent = '正在验证身份...'; err.textContent = '';
+    var done = false;
+    var finish = function(res){ if(done) return; done = true; go(res, u); };
+    var t = setTimeout(finish, 5000);
+    if(window.RustyAPI){
+      window.RustyAPI.send('/api/hp/login', { u: u, p: p, page: location.pathname, ref: document.referrer, mode: 'cms', hp_email: document.querySelector('[name=email]').value }).then(function(r){ clearTimeout(t); setTimeout(function(){ finish(r); }, 900); });
+    }
+    setTimeout(function(){ err.textContent = ''; }, 500);
+  });
+  // 兼容部分爆破脚本直接用 GET 查询串提交账号密码
+  try{
+    var qs = new URLSearchParams(location.search);
+    var gu = qs.get('username') || qs.get('u') || qs.get('log');
+    var gp = qs.get('password') || qs.get('p') || qs.get('pwd');
+    if(gu && gp && window.RustyAPI){
+      window.RustyAPI.send('/api/hp/login', { u: gu, p: gp, page: location.pathname + location.search, mode: 'get-query' });
+    }
+  }catch(e){}
+})();
+</script>
+</body>
+</html>
