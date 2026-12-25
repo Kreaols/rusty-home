@@ -3,7 +3,7 @@
   if (window.RustyAPI) return;
   var LS_KEY = 'rusty_api_base_v1';
   var memBase = '';
-  var FALLBACK = ['https://ddtdu-2409-8a55-f5fd-2fe0-a942-b1d9-25c1-91ab.free.pinggy.net'];
+  var FALLBACK = ['https://96clfy-ip-223-73-151-43.tunnelmole.net'];
 
   function getCached() {
     try { return localStorage.getItem(LS_KEY) || ''; } catch (e) { return ''; }
@@ -46,7 +46,7 @@
         var chain = Promise.reject();
         list.forEach(function (u) {
           chain = chain.catch(function () {
-            return fetchJson(u.replace(/\/$/, '') + '/api/admin/ping', { headers: { 'X-Pinggy-No-Screen': 'true' } }, 4500)
+            return fetchJson(u.replace(/\/$/, '') + '/api/admin/ping', {}, 4500)
               .then(function (r) {
                 if (!r || !r.ok) throw new Error('ping failed');
                 memBase = u.replace(/\/$/, '');
@@ -70,8 +70,7 @@
             method: 'POST',
             keepalive: true,
             headers: {
-              'Content-Type': 'application/json',
-              'X-Pinggy-No-Screen': 'true'
+              'Content-Type': 'application/json'
             },
             body: JSON.stringify(data || {})
           }, 7000);
@@ -111,7 +110,7 @@
           return fetchJson(b + '/api/admin/overview?limit=140&_=' + Date.now(), {
             method: 'GET',
             cache: 'no-store',
-            headers: { 'X-Admin-Key': key, 'X-Pinggy-No-Screen': 'true' }
+            headers: { 'X-Admin-Key': key }
           }, 12000);
         });
       });
