@@ -1,4 +1,4 @@
-/* 页面特效：像素小花/爱心/星光飘落 + 点击星屑迸发（每次打开网页默认开启，可手动临时关闭） */
+/* 页面特效：慢速像素小爱心/星光飘落 + 鼠标靠近散开互动 + 点击星屑迸发（每次打开网页默认开启，可手动临时关闭） */
 (function () {
   if (window.RustyFx) return;
 
@@ -7,6 +7,9 @@
 
   var canvas = null, ctx = null, rafId = null;
   var petals = [], sparks = [];
+  // 鼠标位置与排斥参数
+  var mouseX = -9999, mouseY = -9999, mouseActive = false, mouseTouch = false;
+  var RADIUS = 115; // 鼠标周围散开的影响半径（px）
   // 饱和度较高的颜色，在浅紫背景上也清楚可见
   var colors = ['#ff62b8', '#9b72ff', '#ffc21f', '#33d6b8', '#ff8a4c', '#e050a8'];
 
@@ -17,16 +20,19 @@
 
   function makePetals() {
     petals = [];
-    var count = window.innerWidth < 600 ? 22 : 38;
+    var count = window.innerWidth < 600 ? 24 : 42;
     for (var i = 0; i < count; i++) {
+      var baseVy = 0.22 + Math.random() * 0.3; // 比之前慢约三分之一（0.22~0.52 px/帧）
       petals.push({
         x: Math.random() * window.innerWidth,
         y: Math.random() * window.innerHeight,
+        vx: 0,
+        vy: baseVy,
+        baseVy: baseVy,
         type: i % 3, // 0 爱心, 1 十字星, 2 小方块
         px: 2 + (i % 2), // 每颗像素 2~3 css px（整体约 10~15px 小爱心）
-        vy: 0.38 + Math.random() * 0.55,
         sway: Math.random() * 6.28,
-        sv: 0.01 + Math.random() * 0.018,
+        sv: 0.012 + Math.random() * 0.02,
         c: colors[i % colors.length],
         a: 0.78 + Math.random() * 0.22
       });
@@ -59,12 +65,25 @@
     resize();
     window.addEventListener('resize', resize);
     makePetals();
+
+    window.addEventListener('pointermove', function (e) {
+      mouseX = e.clientX; mouseY = e.clientY;
+      mouseTouch = (e.pointerType === 'touch');
+      mouseActive = true;
+    }, { passive: true });
+    document.addEventListener('mouseleave', function () { mouseActive = false; });
+    window.addEventListener('blur', function () { mouseActive = false; });
+    window.addEventListener('pointerup', function (e) { if (mouseTouch) mouseActive = false; }, { passive: true });
+    window.addEventListener('pointercancel', function () { if (mouseTouch) mouseActive = false; }, { passive: true });
+
     document.addEventListener('visibilitychange', function () {
       if (!document.hidden && enabled) kick();
     });
     document.addEventListener('pointerdown', function (e) {
       if (!enabled || document.hidden) return;
+      mouseX = e.clientX; mouseY = e.clientY;
       spawnBurst(e.clientX, e.clientY);
+      shovePetals(e.clientX, e.clientY, 165, 5.2); // 点击时把周围的花瓣也震开
       kick();
     }, { passive: true });
   }
@@ -75,10 +94,24 @@
     canvas.height = window.innerHeight;
   }
 
+  function shovePetals(cx, cy, radius, power) {
+    for (var i = 0; i < petals.length; i++) {
+      var p = petals[i];
+      var dx = p.x + 6 - cx, dy = p.y + 6 - cy;
+      var d2 = dx * dx + dy * dy;
+      if (d2 < radius * radius) {
+        var d = Math.sqrt(d2) || 1;
+        var f = (1 - d / radius) * power + 0.8;
+        p.vx += (dx / d) * f;
+        p.vy += (dy / d) * f;
+      }
+    }
+  }
+
   function spawnBurst(x, y) {
     for (var i = 0; i < 12; i++) {
       var ang = (Math.PI * 2 * i) / 12 + Math.random() * 0.3;
-      var spd = 2.2 + Math.random() * 3.2;
+      var spd = 2.0 + Math.random() * 2.8;
       sparks.push({ x: x - 5, y: y - 5, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd, life: 34, c: colors[i % colors.length] });
     }
   }
@@ -87,12 +120,35 @@
     if (!enabled || document.hidden) { rafId = null; return; }
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     var i, p;
+    var r2 = RADIUS * RADIUS;
     for (i = 0; i < petals.length; i++) {
       p = petals[i];
-      p.y += p.vy;
+      // 鼠标靠近散开：越靠近鼠标中心推力越大
+      if (mouseActive) {
+        var dx = p.x + 6 - mouseX, dy = p.y + 6 - mouseY;
+        var d2 = dx * dx + dy * dy;
+        if (d2 < r2) {
+          var d = Math.sqrt(d2) || 1;
+          var force = 1 - d / RADIUS;
+          p.vx += (dx / d) * force * 2.4;
+          p.vy += (dy / d) * force * 2.4;
+        }
+      }
+      // 阻尼 + 缓慢恢复基础下落速度（不会一直被吹飞回不来）
+      p.vx *= 0.9;
+      p.vy += (p.baseVy - p.vy) * 0.045;
+      if (p.vx > 9) p.vx = 9; else if (p.vx < -9) p.vx = -9;
+      if (p.vy > 9) p.vy = 9; else if (p.vy < -9) p.vy = -9;
+
       p.sway += p.sv;
-      p.x += Math.sin(p.sway) * 0.6;
-      if (p.y > canvas.height + 16) { p.y = -16; p.x = Math.random() * canvas.width; }
+      p.x += p.vx + Math.sin(p.sway) * 0.32;
+      p.y += p.vy;
+
+      if (p.y > canvas.height + 18) { p.y = -18; p.x = Math.random() * canvas.width; p.vy = p.baseVy; }
+      if (p.y < -40) { p.y = -18; p.vy = p.baseVy; }
+      if (p.x < -24) p.x = canvas.width + 20;
+      else if (p.x > canvas.width + 24) p.x = -20;
+
       drawShape(p.x, p.y, p.type, p.px, p.c, p.a);
     }
     for (i = sparks.length - 1; i >= 0; i--) {
@@ -114,7 +170,6 @@
   window.RustyFx = {
     toggle: function (on) {
       enabled = !!on;
-      try { localStorage.setItem('rusty_fx_off', enabled ? '0' : '1'); } catch (e) {}
       if (!enabled) {
         if (rafId) cancelAnimationFrame(rafId);
         rafId = null;
