@@ -142,7 +142,8 @@
         l: navigator.language || ''
       });
     };
-    if (document.readyState === 'complete') setTimeout(run, 800);
-    else window.addEventListener('load', function () { setTimeout(run, 800); });
+    // 不依赖 window.load（外链图片/挂件卡住时 load 可能一直不触发）
+    setTimeout(run, 900);
+    window.addEventListener('pagehide', run);
   };
 })();
