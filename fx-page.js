@@ -22,7 +22,7 @@
     petals = [];
     var count = window.innerWidth < 600 ? 24 : 42;
     for (var i = 0; i < count; i++) {
-      var baseVy = 0.22 + Math.random() * 0.3; // 比之前慢约三分之一（0.22~0.52 px/帧）
+      var baseVy = 0.12 + Math.random() * 0.14; // 慢速飘落（0.12~0.26 px/帧，约每秒 7~15px）
       petals.push({
         x: Math.random() * window.innerWidth,
         y: Math.random() * window.innerHeight,

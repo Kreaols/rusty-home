@@ -497,7 +497,7 @@
       const jit = (scared && !reduceMotion) ? pet.fear * 2.2 : 0;
       const jx = jit ? Math.round((Math.random()*2-1)*jit) : 0;
       const jy = jit ? Math.round((Math.random()*2-1)*jit) : 0;
-      const bob = walking ? (pet.frame % 2 ? 1 : 0) : 0;
+      const bob = 0; // Rusty custom: no per-frame vertical hop (prevents twitchy walk look)
       const droop = status === 'error' ? 2 : 0;                 // error-droop = +2*px, engine-side
       // Pick the frame: walk cycles the walk array; everything else via frameFor.
       const rows = walking
@@ -607,9 +607,9 @@
         const spd = baseSpd * traitNumber(skin.traits, 'walkSpeed', 1);
         pet.x += pet.dir * spd;
         const maxX = global.innerWidth - PET_W;
-        if (pet.x >= maxX) { pet.x = maxX; pet.dir = -1; pet.pauseFor = 40; }
-        if (pet.x <= 0) { pet.x = 0; pet.dir = 1; pet.pauseFor = 40; }
-        if (status === 'idle' && pet.t % 420 === 0) pet.pauseFor = 70;
+        if (pet.x >= maxX) { pet.x = maxX; pet.dir = -1; pet.pauseFor = 90; }
+        if (pet.x <= 0) { pet.x = 0; pet.dir = 1; pet.pauseFor = 90; }
+        if (status === 'idle' && pet.t % 1000 === 0) pet.pauseFor = 260;
       }
       if (pet.t % walkFrameTicks === 0) pet.frame++;
     }
