@@ -15,6 +15,8 @@
       '.desksprite-bubble{--ds-bubble-bg:#fffaff !important;--ds-bubble-ink:#2d2168 !important;background:#fffaff !important;color:#2d2168 !important;border:2px solid #9b7bf5 !important;border-radius:3px !important;font:700 12px/1.5 "Microsoft YaHei","PingFang SC","SimSun",sans-serif !important;box-shadow:3px 3px 0 rgba(97,74,158,.28) !important;white-space:normal !important;max-width:220px !important;padding:6px 10px !important;}',
       '.desksprite-free{filter:drop-shadow(0 4px 0 rgba(91,75,216,.20)) !important;z-index:2147483640 !important;}',
       '.desksprite-bubble{z-index:2147483641 !important;}',
+      'body.rp-minimized .desksprite-free{display:none !important;}',
+      'body.rp-minimized .desksprite-bubble{display:none !important;}',
       '.rp-box{position:fixed;right:12px;bottom:60px;width:218px;background:#fffaff;border:2px solid #a698e0;box-shadow:4px 4px 0 rgba(97,74,158,.24);z-index:2147483598;font:12px "Tahoma","Microsoft YaHei",sans-serif;color:#241d52;user-select:none;}',
       '.rp-bar{display:flex;align-items:center;justify-content:space-between;background:linear-gradient(90deg,#5f4bd8,#d650a8);color:#fff;padding:5px 9px;font-weight:700;font-size:11.5px;}',
       '.rp-min{cursor:pointer;padding:0 4px;opacity:.9;}',
@@ -89,7 +91,7 @@
       '  </div>' +
       '</div>';
     var mini = document.createElement('button');
-    mini.type = 'button'; mini.className = 'rp-mini'; mini.id = 'rpMiniBtn'; mini.textContent = '🐾 猫咪面板（小猫在外面）';
+    mini.type = 'button'; mini.className = 'rp-mini'; mini.id = 'rpMiniBtn'; mini.textContent = '🐾 叫小猫出来';
     document.body.appendChild(box);
     document.body.appendChild(mini);
 
@@ -141,20 +143,18 @@
       });
     }
 
+    var minimized = false;
     document.getElementById('rpMin').addEventListener('click', function () {
+      minimized = true;
+      document.body.classList.add('rp-minimized');
       box.style.display = 'none'; mini.style.display = 'block';
-      // 最小化只收起面板，猫始终留在页面上：强制可见、置顶，并冒泡提示猫的位置
-      var fc = document.querySelector('.desksprite-free');
-      if (fc) {
-        fc.style.display = 'block';
-        fc.style.visibility = 'visible';
-        fc.style.opacity = '1';
-      }
-      try { pet.setStatus('idle'); } catch (e) {}
-      pet.say('面板收起来啦，本喵还在外面玩呢。');
     });
     mini.addEventListener('click', function () {
+      minimized = false;
+      document.body.classList.remove('rp-minimized');
       mini.style.display = 'none'; box.style.display = 'block';
+      var fc = document.querySelector('.desksprite-free');
+      if (fc) { fc.style.display = 'block'; fc.style.visibility = 'visible'; fc.style.opacity = '1'; }
       pet.say('喵？叫本喵出来有事吗。');
     });
 
@@ -179,7 +179,7 @@
     (function scheduleIdle() {
       var delay = 52000 + Math.random() * 38000;
       setTimeout(function () {
-        if (!document.hidden) pet.say(pick(talkLines));
+        if (!document.hidden && !minimized) pet.say(pick(talkLines));
         scheduleIdle();
       }, delay);
     })();
