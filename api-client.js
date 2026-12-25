@@ -30,6 +30,11 @@
   var basePromise = null;
   function resolveBase(force) {
     if (memBase && !force) return Promise.resolve(memBase);
+    var cachedNow = getCached();
+    if (cachedNow && !force) {
+      memBase = cachedNow;
+      return Promise.resolve(memBase);
+    }
     if (basePromise && !force) return basePromise;
     basePromise = fetchJson('./endpoint.json?_=' + Date.now(), { cache: 'no-store' }, 6000)
       .then(function (d) { return (d && d.urls && d.urls.length) ? d.urls : [d.url]; })
@@ -119,6 +124,8 @@
   }
 
   window.RustyAPI = { send: send, getOverview: getOverview, resolveBase: resolveBase };
+  // 后台预热最新 endpoint.json（隧道换域名时尽快纠正缓存，不阻塞当前上报）
+  setTimeout(function () { resolveBase(true); }, 1500);
 
   // 普通页面访问上报（蜜罐页/真实后台页自行决定是否调用）
   window.RustyTrackVisit = function () {
