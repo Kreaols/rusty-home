@@ -116,8 +116,18 @@
     }
   }
 
-  function loop() {
-    if (!enabled || document.hidden) { rafId = null; return; }
+  var lastLoopTs = 0;
+
+  function loop(ts) {
+    if (!enabled || document.hidden) { rafId = null; lastLoopTs = 0; return; }
+    var nowMs = (typeof ts === 'number') ? ts : performance.now();
+    if (!lastLoopTs) lastLoopTs = nowMs - 16.667;
+    var dt = nowMs - lastLoopTs;
+    lastLoopTs = nowMs;
+    if (dt < 1) dt = 1;
+    if (dt > 80) dt = 80;
+    var k = dt / 16.667; // 归一化到 60fps 步长，高刷屏不会加速飘落
+
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     var i, p;
     var r2 = RADIUS * RADIUS;
@@ -130,19 +140,20 @@
         if (d2 < r2) {
           var d = Math.sqrt(d2) || 1;
           var force = 1 - d / RADIUS;
-          p.vx += (dx / d) * force * 2.4;
-          p.vy += (dy / d) * force * 2.4;
+          p.vx += (dx / d) * force * 2.4 * k;
+          p.vy += (dy / d) * force * 2.4 * k;
         }
       }
       // 阻尼 + 缓慢恢复基础下落速度（不会一直被吹飞回不来）
-      p.vx *= 0.9;
-      p.vy += (p.baseVy - p.vy) * 0.045;
+      var damp = Math.pow(0.9, k);
+      p.vx *= damp;
+      p.vy += (p.baseVy - p.vy) * Math.min(1, 0.045 * k);
       if (p.vx > 9) p.vx = 9; else if (p.vx < -9) p.vx = -9;
       if (p.vy > 9) p.vy = 9; else if (p.vy < -9) p.vy = -9;
 
-      p.sway += p.sv;
-      p.x += p.vx + Math.sin(p.sway) * 0.32;
-      p.y += p.vy;
+      p.sway += p.sv * k;
+      p.x += (p.vx + Math.sin(p.sway) * 0.32) * k;
+      p.y += p.vy * k;
 
       if (p.y > canvas.height + 18) { p.y = -18; p.x = Math.random() * canvas.width; p.vy = p.baseVy; }
       if (p.y < -40) { p.y = -18; p.vy = p.baseVy; }

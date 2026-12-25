@@ -560,11 +560,11 @@
       if (atDesk) { pet.returning = false; scheduleWander(); if (deskNeedsAnim() && !sceneRAF && !reduceMotion) sceneLoop(); }
       else startPetLoop();
     }
-    function startPetLoop() { if (!petRAF) petRAF = requestAnimationFrame(petLoop); }
+    let lastLoopTs = 0, stepAcc = 0;
+    function startPetLoop() { if (!petRAF) { lastLoopTs = 0; stepAcc = 0; petRAF = requestAnimationFrame(petLoop); } }
 
-    function petLoop() {
-      if (destroyed || document.hidden) { petRAF = null; return; }
-      if (pet.loc === 'desk') { petRAF = null; return; }
+    // Fixed 60Hz timestep logic: walk speed & frame switches are identical on 60/120/144Hz monitors.
+    function stepPetLogic() {
       pet.t++;
       if (pet.squash > 0) pet.squash = Math.max(0, pet.squash - 0.08);
       if (pet.loc === 'falling') {
@@ -582,10 +582,26 @@
       } else if (pet.loc === 'roaming' && !reduceMotion) {
         roamStep();
       }
+    }
+
+    function petLoop(ts) {
+      if (destroyed || document.hidden) { petRAF = null; lastLoopTs = 0; return; }
+      if (pet.loc === 'desk') { petRAF = null; lastLoopTs = 0; return; }
+      const nowMs = (typeof ts === 'number' ? ts : performance.now());
+      if (!lastLoopTs) lastLoopTs = nowMs;
+      let dt = nowMs - lastLoopTs; lastLoopTs = nowMs;
+      if (dt < 0) dt = 0;
+      if (dt > 120) dt = 120;
+      stepAcc += dt;
+      const STEP = 1000 / 60;
+      let guard = 0;
+      while (stepAcc >= STEP && guard < 8) {
+        stepAcc -= STEP; guard++;
+        stepPetLogic();
+      }
       placeFreePet();
       if (bubble.classList.contains('show')) positionBubble();
       drawFreePet();
-      if (reduceMotion && pet.loc === 'roaming') { petRAF = null; return; }
       petRAF = requestAnimationFrame(petLoop);
     }
     function land() {
