@@ -316,8 +316,9 @@
     const cfg = Object.assign({}, DEFAULTS, userOpts || {});
     cfg.messages = Object.assign({}, DEFAULTS.messages, (userOpts && userOpts.messages) || {});
     injectCSS();
-    const reduceMotion = global.matchMedia &&
-      global.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // Rusty site custom: always keep full pet physics/roam/drag animations enabled.
+    // (OS "reduce motion" on the owner's Windows box caused instant land() teleport on drop.)
+    const reduceMotion = false;
 
     // Per-instance skin resolution. cfg.skin may be a name string, a skin object,
     // or undefined (→ blue-boy). resolveSkin never throws.

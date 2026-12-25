@@ -1,9 +1,9 @@
-/* 页面特效：像素小花/爱心/星光飘落 + 点击星屑迸发（默认开启，用户手动关闭才关闭） */
+/* 页面特效：像素小花/爱心/星光飘落 + 点击星屑迸发（每次打开网页默认开启，可手动临时关闭） */
 (function () {
   if (window.RustyFx) return;
 
   var enabled = true;
-  try { enabled = localStorage.getItem('rusty_fx_off') !== '1'; } catch (e) {}
+  try { localStorage.removeItem('rusty_fx_off'); } catch (e) {}
 
   var canvas = null, ctx = null, rafId = null;
   var petals = [], sparks = [];

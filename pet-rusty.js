@@ -153,7 +153,6 @@
     function syncFxBtn() {
       var on = true;
       if (window.RustyFx && window.RustyFx.isOn) on = window.RustyFx.isOn();
-      else { try { on = localStorage.getItem('rusty_fx_off') !== '1'; } catch (e) {} }
       fxBtn.textContent = '✨ 特效: ' + (on ? '开' : '关');
     }
     fxBtn.addEventListener('click', function () {
