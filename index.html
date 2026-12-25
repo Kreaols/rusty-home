@@ -554,9 +554,9 @@
         <div class="qq-num" id="qqNumText">3128896465</div>
         <div class="btn-row">
           <button type="button" class="pxbtn" id="btnCopyQq">复制 QQ 号</button>
-          <a class="pxbtn" href="https://wpa.qq.com/msgrd?v=3&uin=3128896465&site=qq&menu=yes" target="_blank" rel="noopener">在 QQ 里打开</a>
+          <a class="pxbtn" id="btnOpenQqCard" href="mqqapi://card/show_pslcard?src_type=internal&source=sharecard&version=1&uin=3128896465">拉起 QQ 名片加好友</a>
         </div>
-        <p class="side-lead" id="qqCopyTip" style="margin:8px 0 0">打开手机或电脑 QQ 搜索 3128896465 加好友，跟我说话我会回。</p>
+        <p class="side-lead" id="qqCopyTip" style="margin:8px 0 0">QQ 不让陌生人网页临时会话，点「拉起 QQ 名片」会直接打开本机 QQ 的资料卡加好友；若浏览器拦截，复制 QQ 号搜索添加就行（QQ 号 3128896465）。</p>
       </div>
     </div>
   </section>
@@ -564,6 +564,15 @@
   (function(){
     var b = document.getElementById('btnCopyQq'), tip = document.getElementById('qqCopyTip');
     if(!b) return;
+    var cardBtn = document.getElementById('btnOpenQqCard');
+    if(cardBtn){
+      cardBtn.addEventListener('click', function(){
+        var ok = function(){ tip.textContent = '正在尝试拉起 QQ 名片，同时已把 QQ 号 3128896465 复制到剪贴板——如果浏览器没弹窗，直接在 QQ 里粘贴搜索添加即可。'; };
+        if(navigator.clipboard && navigator.clipboard.writeText){
+          navigator.clipboard.writeText("3128896465").then(ok, function(){});
+        } else { ok(); }
+      });
+    }
     b.addEventListener('click', function(){
       var done = function(){ tip.textContent = 'QQ 号 3128896465 已经复制好了，去 QQ 里粘贴添加就行。'; b.textContent = '已复制 ✓'; };
       if(navigator.clipboard && navigator.clipboard.writeText){
