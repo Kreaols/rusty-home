@@ -11,7 +11,8 @@
 - RSS 订阅：https://missrusty.com/rss.xml
 
 ## 开源组件致谢
-- 网页赛博桌宠引擎：[welltilln/desksprite](https://github.com/welltilln/desksprite)（MIT License，见 `vendor/desksprite/LICENSE`；紫色像素皮肤为 Rusty 定制绘制）。
+- 网页赛博桌宠引擎：[welltilln/desksprite](https://github.com/welltilln/desksprite)（MIT License，见 `vendor/desksprite/LICENSE`；本地微调像素倍率并补充 `setSkin` 接口）。
+- 小猫像素造型素材：[adryd325/oneko.js](https://github.com/adryd325/oneko.js)（MIT License，见 `vendor/oneko/LICENSE`；本站重新配色制作小橘猫/三花猫/奶牛猫/灰蓝猫四款花色）。
 - 网页版 Minecraft：EaglercraftX 客户端内核（与 Mojang/微软无官方关联）。
 - HexGL：Benjamin Kuperman（BKcore）；宇宙回形针中文版：GitHub 开源汉化。
 

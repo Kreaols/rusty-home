@@ -246,10 +246,10 @@
     return skin;
   }
 
-  const PX = 4;                                  // sprite pixel size (desk + free body share it)
+  const PX = 3;                                  // sprite pixel size (local mod: PX=3 for 28x28 detailed cat skins)
   const MON = { idle: '#15A66A', working: '#00C2B8', done: '#28E08A', error: '#E0564A' };
 
-  const FLOOR_MARGIN = 6, GRAVITY = 0.9, THROW_CAP = 22, CATCH_MARGIN = 28;
+  const FLOOR_MARGIN = 42, GRAVITY = 0.9, THROW_CAP = 22, CATCH_MARGIN = 28; // local mod: stand above retro taskbar
 
   const DEFAULTS = {
     mount: null,            // element/selector to inline the desk into; null = floating bottom-left
@@ -516,7 +516,7 @@
         drawFrame(ctx, gridFor(skin, skin.frames.carry), 0, 0, P);
       }
       // Scared sweat drop — an engine overlay, not a skin frame.
-      if (scared && pet.fear > 0.45) { ctx.fillStyle = '#9FE0FF'; ctx.fillRect(12*P, 3*P, 2, 4); }
+      if (scared && pet.fear > 0.45) { ctx.fillStyle = '#5ec8ff'; ctx.fillRect(Math.round(free.width * 0.72), 3*P, 4, 8); }
       ctx.restore();
     }
     function placeFreePet() { free.style.transform = `translate(${Math.round(pet.x)}px, ${Math.round(pet.y)}px)`; }
@@ -747,20 +747,19 @@
     // skin JSON. On success: swap the skin, re-derive the sprite box, clamp
     // position to the new box, and redraw both desk scene and free sprite.
     // On failure: keep the current skin silently.
+    function applySkin(s) {
+      const sk = resolveSkin(s);
+      skin = sk;
+      PET_W = sk.size.w * PX;
+      PET_H = sk.size.h * PX;
+      free.width = PET_W; free.height = PET_H;
+      free.style.width = PET_W + 'px'; free.style.height = PET_H + 'px';
+      pet.x = Math.max(0, Math.min(pet.x, global.innerWidth - PET_W));
+      pet.y = Math.max(0, Math.min(pet.y, floorY()));
+      if (pet.loc !== 'desk') drawFreePet();
+    }
     if (cfg.skinUrl && typeof fetch === 'function') {
-      fetch(cfg.skinUrl).then(r => r.json()).then(s => {
-        const sk = resolveSkin(s);
-        skin = sk;
-        PET_W = sk.size.w * PX;
-        PET_H = sk.size.h * PX;
-        free.width = PET_W; free.height = PET_H;
-        free.style.width = PET_W + 'px'; free.style.height = PET_H + 'px';
-        // Clamp position so the sprite stays within the viewport with the new box.
-        pet.x = Math.max(0, Math.min(pet.x, global.innerWidth - PET_W));
-        pet.y = Math.max(0, Math.min(pet.y, floorY()));
-        drawScene(tick);
-        if (pet.loc !== 'desk') drawFreePet();
-      }).catch(() => {});
+      fetch(cfg.skinUrl).then(r => r.json()).then(applySkin).catch(() => {});
     }
 
     function destroy() {
@@ -775,7 +774,7 @@
       [free, bubble, deskEl].forEach(n => n && n.remove());
     }
 
-    return { setStatus, say, destroy, el: deskEl };
+    return { setStatus, say, setSkin: applySkin, destroy, el: deskEl };
   }
 
   // ── Skin format helpers (pure; exported for tooling/tests) ──────────────────
