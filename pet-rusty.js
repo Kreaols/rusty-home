@@ -9,9 +9,6 @@
     try { curIdx = parseInt(localStorage.getItem('rusty_cat_idx') || '0', 10) || 0; } catch (e) {}
     if (curIdx < 0 || curIdx >= skins.length) curIdx = 0;
 
-    // 12/27–12/29 生日 + 相识一周年限定
-    var BDAY = !!(window.RustyFx && window.RustyFx.birthday && window.RustyFx.birthday());
-
     // 气泡改成贴合小窝像素复古风
     var st = document.createElement('style');
     st.textContent = [
@@ -28,7 +25,6 @@
       '.rp-btns{display:grid;grid-template-columns:1fr 1fr;gap:6px;}',
       '.rp-btns button{padding:5px 2px;background:#efe8ff;border:2px solid;border-color:#fff #a796d6 #a796d6 #fff;color:#2c245e;font:700 11.5px "Tahoma","Microsoft YaHei",sans-serif;cursor:pointer;white-space:nowrap;}',
       '.rp-btns button:active{border-color:#a796d6 #fff #fff #a796d6;}',
-      '.rp-btns button.rp-bday{grid-column:1/-1;background:linear-gradient(90deg,#fff0bd,#ffe0f2);border-color:#ffcf4d;}',
       '.rp-mini{display:none;position:fixed;right:12px;bottom:60px;padding:5px 10px;background:#fffaff;border:2px solid #a698e0;box-shadow:3px 3px 0 rgba(97,74,158,.24);color:#5f4bd8;font:700 12px "Tahoma","Microsoft YaHei",sans-serif;cursor:pointer;z-index:2147483598;}',
       '@media(max-width:600px){.rp-box{width:186px;bottom:54px;right:8px}.rp-btns button{font-size:11px;padding:5px 0}}'
     ].join('\n');
@@ -75,14 +71,6 @@
       '（翻了个身把肚皮藏起来了）'
     ];
     var grabLines = ['喵呜！放我下来，本喵恐高。', '抓后颈皮干嘛，我自己会走。', '喵——！要掉下去啦！'];
-    var bdayLines = [
-      '喵呜，今天是本喵的生日，也是和你认识的日子。',
-      '一年前的今天你把我接回来，蛋糕分你一半。',
-      '蜡烛点好了，先许愿再摸本喵的头。',
-      '今天不抓鼠标，只收小鱼干和祝福。',
-      '认识一周年了，本喵还是愿意陪你待着。'
-    ];
-    if (BDAY) talkLines = talkLines.concat(bdayLines);
 
     function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
 
@@ -90,10 +78,9 @@
     box.className = 'rp-box';
     box.id = 'rustyPetBox';
     box.innerHTML =
-      '<div class="rp-bar"><span>' + (BDAY ? '🎂 小猫咪 · 生日限定' : '🐾 小猫咪 · 赛博桌宠') + '</span><span class="rp-min" id="rpMin">—</span></div>' +
+      '<div class="rp-bar"><span>🐾 小猫咪 · 赛博桌宠</span><span class="rp-min" id="rpMin">—</span></div>' +
       '<div class="rp-body">' +
-      '  <div class="rp-stat"><span id="rpCatName">小橘猫</span> · 好感 <span id="rpFav">❤3</span><br>' +
-      (BDAY ? '今天生日，也是相识一周年' : '可以直接抓我扔出去') + '</div>' +
+      '  <div class="rp-stat"><span id="rpCatName">小橘猫</span> · 好感 <span id="rpFav">❤3</span><br>可以直接抓我扔出去</div>' +
       '  <div class="rp-btns">' +
       '    <button type="button" id="rpPat">摸摸头</button>' +
       '    <button type="button" id="rpFeed">喂小鱼干</button>' +
@@ -101,7 +88,6 @@
       '    <button type="button" id="rpSkin">换花色</button>' +
       '    <button type="button" id="rpFx">✨ 特效: 开</button>' +
       '    <button type="button" id="rpBelly">摸肚皮</button>' +
-      (BDAY ? '    <button type="button" class="rp-bday" id="rpBday">🎂 吹蜡烛</button>' : '') +
       '  </div>' +
       '</div>';
     var mini = document.createElement('button');
@@ -130,12 +116,6 @@
     document.getElementById('rpFeed').addEventListener('click', function () { react(feedLines, 2); });
     document.getElementById('rpTalk').addEventListener('click', function () { pet.say(pick(talkLines)); });
     document.getElementById('rpBelly').addEventListener('click', function () { react(bellyLines, 0); });
-    if (BDAY) {
-      document.getElementById('rpBday').addEventListener('click', function () {
-        if (window.RustyFx && window.RustyFx.celebrate) window.RustyFx.celebrate();
-        react(bdayLines, 3, pick(['呼——蜡烛吹灭了，分你一块蛋糕。', '许完愿了，今年也麻烦你陪我。']));
-      });
-    }
 
     document.getElementById('rpSkin').addEventListener('click', function () {
       curIdx = (curIdx + 1) % skins.length;
@@ -195,14 +175,7 @@
     syncFxBtn();
 
     // 开场打招呼 + 定时碎碎念
-    setTimeout(function () {
-      if (BDAY) {
-        pet.say('喵呜，今天是我的生日，也是和你认识一周年的日子。');
-        if (window.RustyFx && window.RustyFx.celebrate) window.RustyFx.celebrate();
-      } else {
-        pet.say('喵呜。欢迎来小窝，今天轮到我陪你。');
-      }
-    }, 1400);
+    setTimeout(function () { pet.say('喵呜。欢迎来小窝，今天轮到我陪你。'); }, 1400);
     (function scheduleIdle() {
       var delay = 52000 + Math.random() * 38000;
       setTimeout(function () {
