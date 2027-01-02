@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://missrusty.com/</loc><lastmod>2027-01-01</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>
+  <url><loc>https://missrusty.com/</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>
   <url><loc>https://missrusty.com/games.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
   <url><loc>https://missrusty.com/mc.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://missrusty.com/games/paperclips/</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://missrusty.com/games/hexgl/</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://missrusty.com/posts/p-d12b7fba6576386bba0f0400.html</loc><lastmod>2027-01-02</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://missrusty.com/posts/p-d12b7fba85b1376bee7d0000.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://missrusty.com/posts/a-60e33544314a.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://missrusty.com/posts/p-d12b7fba265d376b540a0300.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
@@ -94,5 +95,4 @@
   <url><loc>https://missrusty.com/posts/p-d12b7fbaa9f70b6ba5280f00.html</loc><lastmod>2026-11-29</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://missrusty.com/posts/p-d12b7fba4ea30b6bd9cd0c00.html</loc><lastmod>2026-11-29</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://missrusty.com/posts/p-d12b7fba30870b6bcf6a0500.html</loc><lastmod>2026-11-29</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://missrusty.com/posts/p-d12b7fbab4350a6b6f8d0e00.html</loc><lastmod>2026-11-28</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
 </urlset>
